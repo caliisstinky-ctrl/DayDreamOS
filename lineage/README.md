@@ -10,14 +10,20 @@ Use a supported 64-bit Linux host and satisfy the current LineageOS [build guide
 
 1. Clone this repository on the build host.
 2. Obtain and sync the LineageOS source as directed by the official oriole build guide. The current source manifest branch is `lineage-24.0`; confirm the branch and exact device prerequisites in the guide before each build.
-3. Prepare the required oriole proprietary files exactly as the guide describes.
-4. From the DayDreamOS checkout, run the staging/build script with the root of your LineageOS source checkout:
+3. Prepare the required oriole proprietary files exactly as the guide describes. With your Pixel 6 connected and authorized for ADB, you can run this repository's guarded helper:
 
    ```bash
-   ./lineage/build.sh /path/to/lineage
+   bash lineage/extract-blobs.sh /path/to/lineage
    ```
 
-   The script stages this product wrapper under `vendor/daydream`, runs `breakfast oriole`, selects `daydream_oriole-userdebug`, and invokes `mka bacon`. It does not flash, erase, or otherwise modify a connected phone. It fails instead of overwriting an existing `vendor/daydream` directory.
+   It verifies that ADB sees an authorized device reporting product `oriole`, then calls the device-maintained LineageOS extractor from the synced source checkout. It reads files from the phone; it does not flash or erase it. Check the current guide for the required stock firmware before extracting.
+4. From the DayDreamOS checkout, stage the product wrapper and build:
+
+   ```bash
+   bash lineage/build.sh /path/to/lineage
+   ```
+
+   The script stages this product wrapper under `vendor/daydream`, runs `breakfast oriole`, selects `daydream_oriole-userdebug`, and invokes `mka bacon`. It does not flash, erase, or otherwise modify a connected phone. It fails instead of overwriting an existing `vendor/daydream` directory and checks for extracted vendor files before starting the build.
 5. Install only outputs from a successful build, following the official [oriole installation guide](https://wiki.lineageos.org/devices/oriole/install/). Installation can erase user data and can make a device unbootable if the firmware or package is wrong.
 
 The first integration build may fail until proprietary files and host prerequisites are correctly prepared. This repo has not been built or boot-tested as a ROM. Do not describe a build as working until it has been built and tested on the intended device.

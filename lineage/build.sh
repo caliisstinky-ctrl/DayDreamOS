@@ -4,7 +4,7 @@
 set -euo pipefail
 
 usage() {
-  echo "Usage: $0 /path/to/lineage/source" >&2
+  echo "Usage: bash $0 /path/to/lineage/source" >&2
 }
 
 if [[ $# -ne 1 ]]; then
@@ -40,5 +40,18 @@ cd "$source_root"
 # LineageOS roomservice. Follow the device guide separately for vendor blobs.
 source build/envsetup.sh
 breakfast oriole
+
+if [[ ! -f "$source_root/vendor/google/oriole/oriole-vendor.mk" ]]; then
+  cat >&2 <<'MESSAGE'
+Error: extracted Pixel 6 proprietary files were not found at
+vendor/google/oriole/oriole-vendor.mk.
+Connect an authorized Pixel 6 running the firmware required by the official
+LineageOS guide, then run:
+  bash /path/to/DayDreamOS/lineage/extract-blobs.sh /path/to/lineage
+Then rerun this build script. No device partitions have been modified.
+MESSAGE
+  exit 1
+fi
+
 lunch daydream_oriole-userdebug
 mka bacon
