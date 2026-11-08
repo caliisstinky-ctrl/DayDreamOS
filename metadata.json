@@ -1,0 +1,6 @@
+{
+  "name": "DayDreamOS",
+  "description": "DayDreamOS for Google Pixel 6 — An advanced Android 17 custom ROM experience featuring deep DerpFest & Evolution X inspired customizations, live status bar mods, Monet theming engine, custom lockscreen, UDFPS animations, and a calming boot animation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

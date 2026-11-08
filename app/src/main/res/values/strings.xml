@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">DayDreamOS</string>
+    <string name="rom_codename">Vanilla Dream</string>
+    <string name="rom_version">DayDreamOS 7.2</string>
+    <string name="device_name">Pixel 6 (oriole)</string>
+    <string name="android_version">Android 17</string>
+    <string name="daydream_mods">DayDream Mods</string>
+    <string name="daydream_mods_desc">The Customization Dreamscape — Evolution X &amp; DerpFest features</string>
+    <string name="status_bar">Status Bar</string>
+    <string name="quick_settings">Quick Settings</string>
+    <string name="monet_theming">Themes &amp; Monet</string>
+    <string name="lockscreen">Lock Screen</string>
+    <string name="gestures_nav">Gestures &amp; Navigation</string>
+    <string name="buttons_hardware">Buttons &amp; Power</string>
+    <string name="dream_island">Dream Island</string>
+    <string name="daydream_lab">DayDream Lab (Pixel 6)</string>
+    <string name="about_daydream">About DayDreamOS</string>
+</resources>

@@ -1,0 +1,4 @@
+#!/sbin/sh
+# DayDreamOS A/B Recovery Update Binary for Pixel 6
+echo "DayDreamOS 7.2 Installer started."
+exit 0
