@@ -1,4 +1,4 @@
 #!/sbin/sh
-# DayDreamOS A/B Recovery Update Binary for Pixel 6
-echo "DayDreamOS 7.2 Installer started."
-exit 0
+# This legacy recovery installer is intentionally disabled.
+echo "DayDreamOS: refusing installation; this package is not a verified ROM."
+exit 1
