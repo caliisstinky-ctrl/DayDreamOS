@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  DayDreamOS local manifest for LineageOS 24.0 (Android 17), Pixel 6 (oriole).
+
+  Usage: copy to .repo/local_manifests/daydreamos.xml in the synced tree,
+  then `repo sync`. Roomservice (breakfast oriole) separately fetches the
+  device chain (oriole stub -> raviole -> gs101 + raviole-kernels) into
+  roomservice.xml; do not edit that file.
+
+  The "github" remote is defined by the LineageOS main manifest.
+  Projects below are only the additions roomservice does NOT fetch.
+-->
+<manifest>
+
+  <!--
+    Proprietary vendor blobs for oriole (community mirror).
+    Official alternative: ./extract-files.py in device/google/oriole with
+    the phone on latest LineageOS 24.0. If you extract instead, remove
+    this project so the two don't fight over vendor/google/oriole.
+  -->
+  <project name="TheMuppets/proprietary_vendor_google_oriole"
+           path="vendor/google/oriole"
+           remote="github"
+           revision="lineage-24.0"
+           groups="muppets,muppets_oriole"
+           clone-depth="1" />
+
+  <!--
+    DayDreamOS vendor additions (config/common.mk, overlays, bootanimation).
+    TODO(user): create this repo (suggested: caliisstinky-ctrl/android_vendor_daydreamos)
+    and push the contents of daydreamos/vendor/daydreamos/ to its root,
+    then uncomment. Until then, copy vendor/daydreamos/ into the tree
+    manually at vendor/daydreamos/.
+  -->
+  <!--
+  <project name="caliisstinky-ctrl/android_vendor_daydreamos"
+           path="vendor/daydreamos"
+           remote="github"
+           revision="lineage-24.0" />
+  -->
+
+  <!--
+    Sleek Launcher source, built as a system app (see vendor config).
+    TODO(user): publish the launcher source (currently ~/workspace/sleek-launcher)
+    to a public repo and fill in the name. The Android.bp/Android.mk module
+    name must match PRODUCT_PACKAGES in vendor/daydreamos/config/common.mk
+    (expected module: SleekLauncher, package com.sleeklauncher.app).
+    Alternative: ship the prebuilt APK via PRODUCT_COPY_FILES instead.
+  -->
+  <!--
+  <project name="caliisstinky-ctrl/SleekLauncher"
+           path="packages/apps/SleekLauncher"
+           remote="github"
+           revision="main" />
+  -->
+
+  <!--
+    Deliberately NOT included:
+    - LineageOS/android_device_google_gs-common: no lineage-24.0 branch,
+      not in the 24.0 dependency chain (older manifests include it).
+    - Kernel source: the ROM tree uses the prebuilt
+      android_device_google_raviole-kernels (6.1). Kernel source is a
+      separate manifest (android_kernel_google_gs-6.1_manifest).
+  -->
+
+</manifest>
