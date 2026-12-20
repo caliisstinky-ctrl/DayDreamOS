@@ -1,95 +1,224 @@
+<div align="center">
+
+<img src="branding/bootanimation/boot-keyframe.png" alt="DayDreamOS — glowing pink crescent moon and star on black" width="300" />
+
 # DayDreamOS
 
-A FOSS Android 17 ROM for the Google Pixel 6 (`oriole`), based on
-LineageOS 24.0, with a sleek dark + pink identity and Sleek Launcher as the
-default home app.
+### Your phone, daydreaming in pink.
 
-> Vibe coded by caliisstinky-ctrl with Muse, your personal agent.
+A free and open-source Android 17 ROM for the Google Pixel 6,
+based on LineageOS 24.0 — dark by default, pink accents,
+and a launcher with real customization built in, not bolted on.
 
-## Vision
+![Android 17](https://img.shields.io/badge/Android-17-FF5C9E?style=flat-square&labelColor=0B0B10)
+![Base LineageOS 24.0](https://img.shields.io/badge/Base-LineageOS%2024.0-FF5C9E?style=flat-square&labelColor=0B0B10)
+![Device oriole](https://img.shields.io/badge/Device-oriole%20(Pixel%206)-FF5C9E?style=flat-square&labelColor=0B0B10)
+![Status pre-release](https://img.shields.io/badge/Status-Pre--release-FBBF24?style=flat-square&labelColor=0B0B10)
+![FOSS](https://img.shields.io/badge/FOSS-Yes-FF5C9E?style=flat-square&labelColor=0B0B10)
 
-Stock Pixel software is fine. DayDreamOS is for people who want their phone
-to feel like *theirs* out of the box: dark by default, pink accents, a
-launcher with real customization, and the fun stuff (edge lighting, charge
-animations, welcome widgets) built in instead of bolted on — while staying
-free and open source, with LineageOS's clean base and monthly security
-patches underneath.
+[Highlights](#-highlights) · [Showcase](#-showcase) · [Device support](#-device-support) · [Status](#-status--roadmap) · [Install](#-install-when-builds-exist) · [Build it yourself](#-build-it-yourself) · [Credits](#-credits)
 
-## Base
+*Vibe coded by caliisstinky-ctrl with Muse, your personal agent.*
 
-- **Upstream:** LineageOS 24.0 (Android 17), branch `lineage-24.0`
-- **Device:** Google Pixel 6, codename `oriole` (Tensor GS101)
-  - Device tree: `LineageOS/android_device_google_raviole` (the `oriole`
-    repo is a stub that points here), plus
-    `LineageOS/android_device_google_gs101` SoC-common tree
-  - Prebuilt kernel: `LineageOS/android_device_google_raviole-kernels`
-    (kernel 6.1), fetched automatically by `breakfast oriole`
-  - Vendor blobs: extracted from device (official route) or
-    `TheMuppets/proprietary_vendor_google_oriole` (community shortcut)
+</div>
+
+> [!WARNING]
+> **Pre-release — there is no build to download yet.** DayDreamOS is in
+> source-prep: branding, vendor skeleton, local manifest, and build
+> runbook are done, and we're waiting on a Crave.io FOSS build server
+> application (compiling Android needs ~400 GB disk and 64 GB RAM).
+> Nothing has been compiled, flashed, or tested on hardware yet.
+> This README describes the plan, honestly labeled — no fake
+> screenshots, no fake downloads.
+
+---
+
+## ✨ Highlights
+
+Stock Pixel software is fine. DayDreamOS is for people who want their
+phone to feel like *theirs* out of the box, on LineageOS's clean base
+with monthly security patches underneath.
+
+| | |
+|---|---|
+| 🌙 **Dark + pink identity** | Midnight Pink out of the box: near-black OLED surfaces, Dream Pink (`#FF5C9E`) accent, Material You seeded to match, matching wallpapers and boot animation |
+| 🏠 **Sleek Launcher built in** | `com.sleeklauncher.app` as the default home app — multi-page home, folders, drawer categories, gestures, icon shapes, badges, 15 customizable welcome widgets, theme presets |
+| 💡 **Edge lighting** | Notification edge glow with styles, per-app colors, and keyword filters — ships in the launcher first, may graduate to a system service |
+| ⚡ **Charge animations** | Plug-in animation with percentage and time-to-full, instead of a boring battery icon |
+| 🔓 **Root-friendly** | `userdebug` build, Magisk-friendly, deep root toolbox in the launcher. No anti-root nonsense |
+| 🕊️ **FOSS, no strings** | Source public, no proprietary additions of our own. Google apps are *not* included — flash a GApps package separately if you want them, same as LineageOS |
+
+## 🖼️ Showcase
+
+Wallpaper pack (1080×2400, made for the Pixel 6). **Aurora** is the
+default home + lock screen; all three ship in the ROM.
+
+| Aurora *(default)* | Contour Moon | Nebula Halo |
+|:---:|:---:|:---:|
+| <img src="branding/wallpapers/daydream-aurora.png" alt="Aurora wallpaper — pink aurora ribbon over black" width="220" /> | <img src="branding/wallpapers/daydream-contour-moon.png" alt="Contour Moon wallpaper — thin pink contour waves and crescent" width="220" /> | <img src="branding/wallpapers/daydream-nebula-halo.png" alt="Nebula Halo wallpaper — plum nebula with pink halo ring" width="220" /> |
+| Pink aurora ribbon over black | Thin pink contour waves + crescent | Plum nebula, pink halo ring |
+
+Boot animation: crescent + star fade-in with a gentle pulse loop —
+keyframe at the top of this page, ready-to-test
+[`bootanimation.zip`](branding/bootanimation/bootanimation.zip) in the
+repo. Full identity guide: [`branding/BRANDING.md`](branding/BRANDING.md).
+
+*Real screenshots will land here after the first bootable build —
+until then, the art above is exactly what it claims to be: wallpapers
+and a boot keyframe, not UI mockups.*
+
+## 📱 Device support
+
+One device, done properly, before any expansion talk.
+
+| Device | Codename | SoC | Base | Status |
+|---|---|---|---|---|
+| Google Pixel 6 | `oriole` | Tensor GS101 | LineageOS 24.0 (Android 17) | 🟡 Source prep — awaiting first build |
+
+- **Device tree:** `LineageOS/android_device_google_raviole` (the
+  `oriole` repo is a stub that points here) +
+  `LineageOS/android_device_google_gs101` SoC-common tree
+- **Kernel:** prebuilt 6.1 from
+  `LineageOS/android_device_google_raviole-kernels`, fetched
+  automatically by `breakfast oriole`
+- **Vendor blobs:** extracted from device (official route) or
+  `TheMuppets/proprietary_vendor_google_oriole` (community shortcut)
 - **Build variant:** `userdebug` (LineageOS standard; rooted debugging
   available, SELinux enforcing)
 - **Bootloader:** stays unlocked, like official LineageOS. No relock
   support in v1 — relocking with custom keys is possible on Pixels but
-  high-risk and explicitly out of scope for now.
+  high-risk and explicitly out of scope for now
 
-## Planned features
+> [!CAUTION]
+> Only ever flash files built for `oriole` on a Pixel 6. `raven`
+> (Pixel 6 Pro) files can leave it unbootable.
 
-- **Sleek Launcher** (`com.sleeklauncher.app`) as the default home app:
-  multi-page home, folders, drawer categories, gestures, icon shapes,
-  badges, 15 customizable welcome widgets, theme presets
-- **Dark + pink defaults:** Midnight Pink theme out of the box, dark mode
-  on, pink accent, matching wallpapers and boot animation
-- **Edge lighting** for notifications (styles, per-app colors, keyword
-  filters) — ships in the launcher first; may graduate to a system service
-- **Charge animations** on plug-in with percentage and time-to-full
-- **Root-friendly:** userdebug build, Magisk-friendly, deep root toolbox in
-  the launcher; no anti-root nonsense
-- **FOSS:** source public, no proprietary additions of our own; Google apps
-  are *not* included (flash a GApps package separately if you want them,
-  same as LineageOS)
+## 🚧 Status & roadmap
 
-## Status
+| Milestone | State |
+|---|---|
+| Vision, branding pack, wallpapers, boot animation | ✅ Done |
+| Vendor skeleton, local manifest, build script, runbook | ✅ Done |
+| Crave.io FOSS build server application | 🟡 Submitted — waiting on reply |
+| First stock LineageOS 24.0 build (sanity check) | ⏳ Blocked on build server |
+| DayDreamOS layer: launcher, theme, wallpapers, boot anim | ⏳ After first build |
+| Flash-test on a real Pixel 6, fix what breaks | ⏳ After first build |
+| Signed public release + OTA | ⏳ Later — keys generated once, backed up properly |
 
-**Source prep.** The vendor skeleton, local manifest, build script, and
-runbook in this repo are ready. There is no build yet: compiling Android
-needs ~400 GB disk and 64 GB RAM, so DayDreamOS is waiting on a build
-server (Crave.io FOSS application drafted, see `CRAVE_APPLICATION.md`) or a
-rented cloud machine. Nothing here has been flashed or tested on hardware.
+Full road: [`CHECKLIST.md`](CHECKLIST.md) ·
+First-build day playbook: [`FIRST_BUILD_PLAYBOOK.md`](FIRST_BUILD_PLAYBOOK.md) ·
+Launcher integration notes: [`SLEEK_LAUNCHER_ROM_NOTES.md`](SLEEK_LAUNCHER_ROM_NOTES.md)
 
-See `CHECKLIST.md` for the road to the first bootable build and
-`BUILD.md` for the full runbook.
+## 📲 Install (when builds exist)
 
-## Repository layout
+There is nothing to install yet. When the first build lands, the flow
+will follow the official LineageOS route — summary below, full detail
+and brick warnings in [`BUILD.md`](BUILD.md). Always re-verify against
+the [official LineageOS install page for oriole](https://wiki.lineageos.org/devices/oriole/install/)
+before flashing anything.
+
+<details>
+<summary><b>Planned install flow (summary)</b></summary>
+
+**Prerequisites**
+
+- Google Pixel 6 (`oriole`) on **Android 17 stock, latest security
+  update**, booted once on stock (calls/SMS/VoLTE verified)
+- Unlocked bootloader (unlocking wipes data — back up everything)
+- `adb` + `fastboot` on your computer
+
+**Steps**
+
+1. Back up everything. Unlocking and first install wipe the phone.
+2. `adb -d reboot bootloader`, then `fastboot flashing unlock` (once).
+3. Flash the additional partitions + recovery:
+   `fastboot flash boot boot.img`, `fastboot flash dtbo dtbo.img`,
+   reboot to bootloader, `fastboot flash vendor_boot vendor_boot.img`.
+4. Reboot to Recovery → **Factory Reset → Format data / factory reset**.
+5. **Apply update → Apply from ADB**, then
+   `adb -d sideload <DayDreamOS zip>` (~47% / `Total xfer: 1.00x`
+   means success). Sideload GApps now if you want them.
+6. Reboot system. First boot can take up to 15 minutes.
+
+</details>
+
+> [!IMPORTANT]
+> Flashing custom firmware can void your warranty and, done wrong,
+> permanently damage your phone. You are choosing to make these
+> modifications — research first, back up, and flash at your own risk.
+
+## 🛠️ Build it yourself
+
+Needs an x86_64 Linux machine with **64 GB RAM** and **400 GB free
+disk** (SSD strongly recommended), or a Crave.io FOSS build server /
+rented cloud VM. Full runbook, signing, and flashing detail:
+[`BUILD.md`](BUILD.md).
+
+```bash
+repo init -u https://github.com/LineageOS/android.git -b lineage-24.0 --git-lfs --no-clone-bundle
+mkdir -p .repo/local_manifests
+cp /path/to/daydreamos/local_manifests/daydreamos.xml .repo/local_manifests/
+repo sync -c -j"$(nproc)"
+
+source build/envsetup.sh
+breakfast oriole          # fetches device trees, sets lunch target
+brunch oriole             # build + OTA zip
+```
+
+Or use the parameterized script: `scripts/build.sh --help`.
+
+## 🗂️ Repository layout
 
 ```
 daydreamos/
-├── README.md                  this file
-├── CRAVE_APPLICATION.md       ready-to-paste build server application
-├── BUILD.md                   build/flash/signing runbook
-├── CHECKLIST.md               today → first bootable build
+├── README.md                     this file
+├── BUILD.md                      build / flash / signing runbook
+├── CHECKLIST.md                  today → first bootable build
+├── FIRST_BUILD_PLAYBOOK.md       Crave approval-day playbook
+├── SLEEK_LAUNCHER_ROM_NOTES.md   launcher-in-ROM integration notes
+├── branding/
+│   ├── BRANDING.md               visual identity guide
+│   ├── wallpapers/               Aurora (default), Contour Moon, Nebula Halo
+│   └── bootanimation/            keyframe + ready-to-test bootanimation.zip
 ├── local_manifests/
-│   └── daydreamos.xml         extra repos for .repo/local_manifests/
-├── vendor/daydreamos/         vendor additions skeleton (merge into tree)
-│   ├── config/common.mk       product packages + properties
-│   ├── overlay/               resource overlay notes
-│   ├── bootanimation/         boot animation placeholder
-│   └── sepolicy/              SELinux policy placeholder
-├── patches/                   planned patch list with risk notes
-└── scripts/build.sh           parameterized build script
+│   └── daydreamos.xml            extra repos for .repo/local_manifests/
+├── vendor/daydreamos/            vendor additions skeleton (merge into tree)
+│   ├── config/common.mk          product packages + properties
+│   ├── overlay/                  resource overlay notes
+│   ├── bootanimation/            boot animation placeholder
+│   └── sepolicy/                 SELinux policy placeholder
+├── patches/                      planned patch list with risk notes
+└── scripts/build.sh              parameterized build script
 ```
 
-## Credits
+## 🙏 Credits
 
-- LineageOS team and the oriole maintainer (mikeioannina) for the base
-- TheMuppets for vendor blob mirrors
-- Sleek Launcher and DayDreamOS customization: vibe coded with Muse,
-  your personal agent
+- **LineageOS team** and the oriole maintainer (**mikeioannina**) for
+  the base this stands on
+- **TheMuppets** for vendor blob mirrors
+- **AOSP / Google** for Android and the Pixel 6 device trees
+- Sleek Launcher and DayDreamOS customization: vibe coded by
+  caliisstinky-ctrl with **Muse, your personal agent**
 
-## License
+If you use this project or any part of it in your own ROM, give proper
+credits — and keep them upstream, too.
 
-DayDreamOS additions are intended to be free and open source. Upstream
-components keep their own licenses: most of AOSP/LineageOS is Apache-2.0,
-the Linux kernel is GPL-2.0, and proprietary vendor blobs remain under
-their owners' terms and are not redistributed as source. A formal LICENSE
-file for the DayDreamOS additions will be added before the first public
-release; until then, treat this as source-available prep work.
+## 📄 License
+
+DayDreamOS additions are intended to be free and open source.
+Upstream components keep their own licenses: most of AOSP/LineageOS is
+Apache-2.0, the Linux kernel is GPL-2.0, and proprietary vendor blobs
+remain under their owners' terms and are not redistributed as source.
+A formal LICENSE file for the DayDreamOS additions will be added
+before the first public release; until then, treat this as
+source-available prep work.
+
+---
+
+<div align="center">
+
+🌙 **DayDreamOS Aurora** — first release codename, when it earns it.
+
+*Vibe coded with Muse, your personal agent.*
+
+</div>

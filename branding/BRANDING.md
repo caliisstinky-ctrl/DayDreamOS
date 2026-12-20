@@ -1,8 +1,22 @@
+<div align="center">
+
+<img src="bootanimation/boot-keyframe.png" alt="DayDreamOS — glowing pink crescent moon and star on black" width="260" />
+
 # DayDreamOS — Visual Identity
+
+### Your phone, daydreaming in pink.
+
+</div>
 
 Dark, sleek, pink. A daydream at night: near-black surfaces, one confident
 pink, soft glow instead of hard edges. Everything should look calm on an
 OLED screen at 2am and still read clearly in daylight.
+
+> [!NOTE]
+> Presentation rule, everywhere DayDreamOS appears (README, release
+> posts, XDA thread when there's a build): hero art first, honest
+> status up top, no fake screenshots or downloads. Pre-release means
+> labeled pre-release.
 
 ## Logo mark
 
@@ -52,10 +66,16 @@ Rules:
 
 ## Wallpapers (`wallpapers/`, all 1080×2400 PNG)
 
-| File | Vibe | Suggested role |
+Decided 2026-12-20: **keep all three, Aurora is the default.**
+
+| Aurora *(default)* | Contour Moon | Nebula Halo |
+|:---:|:---:|:---:|
+| <img src="wallpapers/daydream-aurora.png" alt="Aurora wallpaper — pink aurora ribbon over black" width="200" /> | <img src="wallpapers/daydream-contour-moon.png" alt="Contour Moon wallpaper — thin pink contour waves and crescent" width="200" /> | <img src="wallpapers/daydream-nebula-halo.png" alt="Nebula Halo wallpaper — plum nebula with pink halo ring" width="200" /> |
+
+| File | Vibe | Role |
 |---|---|---|
 | `daydream-aurora.png` | Pink aurora ribbon over black | **Default** home + lock |
-| `daydream-contour-moon.png` | Thin pink contour waves + crescent | Alt default / light-content screens |
+| `daydream-contour-moon.png` | Thin pink contour waves + crescent | Alt / light-content screens |
 | `daydream-nebula-halo.png` | Plum nebula, pink halo ring | Lock screen alt |
 
 All three keep the top third dark for clock/widgets and avoid bright
