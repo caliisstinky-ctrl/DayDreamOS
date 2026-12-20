@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="branding/bootanimation/boot-keyframe.png" alt="DayDreamOS — glowing pink crescent moon and star on black" width="300" />
+<img src="branding/bootanimation/boot-keyframe.svg" alt="DayDreamOS — glowing pink crescent moon and star on black" width="300" />
 
 # DayDreamOS
 
@@ -55,13 +55,16 @@ default home + lock screen; all three ship in the ROM.
 
 | Aurora *(default)* | Contour Moon | Nebula Halo |
 |:---:|:---:|:---:|
-| <img src="branding/wallpapers/daydream-aurora.png" alt="Aurora wallpaper — pink aurora ribbon over black" width="220" /> | <img src="branding/wallpapers/daydream-contour-moon.png" alt="Contour Moon wallpaper — thin pink contour waves and crescent" width="220" /> | <img src="branding/wallpapers/daydream-nebula-halo.png" alt="Nebula Halo wallpaper — plum nebula with pink halo ring" width="220" /> |
+| <img src="branding/wallpapers/daydream-aurora.svg" alt="Aurora wallpaper — pink aurora ribbon over black" width="220" /> | <img src="branding/wallpapers/daydream-contour-moon.svg" alt="Contour Moon wallpaper — thin pink contour waves and crescent" width="220" /> | <img src="branding/wallpapers/daydream-nebula-halo.svg" alt="Nebula Halo wallpaper — plum nebula with pink halo ring" width="220" /> |
 | Pink aurora ribbon over black | Thin pink contour waves + crescent | Plum nebula, pink halo ring |
 
 Boot animation: crescent + star fade-in with a gentle pulse loop —
-keyframe at the top of this page, ready-to-test
-[`bootanimation.zip`](branding/bootanimation/bootanimation.zip) in the
-repo. Full identity guide: [`branding/BRANDING.md`](branding/BRANDING.md).
+keyframe at the top of this page. Full identity guide:
+[`branding/BRANDING.md`](branding/BRANDING.md).
+
+> Repo art is embedded as SVG previews so it renders on GitHub. The
+> full-res PNG originals and ready-to-test `bootanimation.zip` are kept
+> with the local source and will ship in the ROM build later.
 
 *Real screenshots will land here after the first bootable build —
 until then, the art above is exactly what it claims to be: wallpapers

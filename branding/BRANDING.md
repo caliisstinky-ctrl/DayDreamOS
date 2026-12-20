@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="bootanimation/boot-keyframe.png" alt="DayDreamOS — glowing pink crescent moon and star on black" width="260" />
+<img src="bootanimation/boot-keyframe.svg" alt="DayDreamOS — glowing pink crescent moon and star on black" width="260" />
 
 # DayDreamOS — Visual Identity
 
@@ -66,11 +66,15 @@ Rules:
 
 ## Wallpapers (`wallpapers/`, all 1080×2400 PNG)
 
+> GitHub previews below are SVG wrappers with embedded compressed art.
+> Full-res PNG originals and `bootanimation.zip` stay with the local
+> source for now and will ship in the ROM build later.
+
 Decided 2026-12-20: **keep all three, Aurora is the default.**
 
 | Aurora *(default)* | Contour Moon | Nebula Halo |
 |:---:|:---:|:---:|
-| <img src="wallpapers/daydream-aurora.png" alt="Aurora wallpaper — pink aurora ribbon over black" width="200" /> | <img src="wallpapers/daydream-contour-moon.png" alt="Contour Moon wallpaper — thin pink contour waves and crescent" width="200" /> | <img src="wallpapers/daydream-nebula-halo.png" alt="Nebula Halo wallpaper — plum nebula with pink halo ring" width="200" /> |
+| <img src="wallpapers/daydream-aurora.svg" alt="Aurora wallpaper — pink aurora ribbon over black" width="200" /> | <img src="wallpapers/daydream-contour-moon.svg" alt="Contour Moon wallpaper — thin pink contour waves and crescent" width="200" /> | <img src="wallpapers/daydream-nebula-halo.svg" alt="Nebula Halo wallpaper — plum nebula with pink halo ring" width="200" /> |
 
 | File | Vibe | Role |
 |---|---|---|
