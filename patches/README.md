@@ -48,8 +48,14 @@ fallback, privilege, and risk detail per feature.
 | 24 | Dream Settings hub in system Settings | Settings app | Medium | v2 |
 | 25 | Screenshot extras / clipboard history | SystemUI / framework clipboard | Medium–Hard | v2–later |
 | 26 | Per-app Hz/dark enforcement | framework display/compat *(verify)* | Medium | v2 |
+| 27 | Monet-max v1: seed/style defaults (dark + Dream Pink `#FF5C9E`, Pink Lock) + framework/Settings/SystemUI RROs | vendor overlays + SettingsProvider defaults *(verify keys)* | Easy–Medium | v1 (RRO; one overlay per build) |
+| 28 | Monet-max: Settings pages that ignore dynamic roles | Settings app (+ SettingsLib) | Medium | v2 (one page-group per build) |
+| 29 | Monet-max: QS gradient tiles / volume gradient / power menu / lockscreen clock tint | SystemUI (lands with #23 restyle) | Medium | v2 (one surface per build) |
+| 30 | Monet-max: true intensity (chroma) slider + contrast levels | framework/SystemUI palette generation *(verify)* | Medium–Hard | v2–later |
+| 31 | Monet-max: per-surface SystemUI splits, per-app seed overrides | framework services + SystemUI | Hard | later |
 
 Vendor stubs for the v1 pieces (all commented out, nothing wired in):
 `vendor/daydreamos/config/wild_features.mk`,
-`vendor/daydreamos/overlay/DayDream{Framework,SystemUI}Overlay/`,
+`vendor/daydreamos/config/monet_max.mk` (Monet-max, `WILD_FEATURES.md` §29),
+`vendor/daydreamos/overlay/DayDream{Framework,SystemUI,Settings}Overlay/`,
 `vendor/daydreamos/permissions/`.

@@ -77,6 +77,7 @@ rebase pain and blast radius):
 | 26 | Per-app controls (Hz, dark, freeze) | v1→v2 | priv-app+root → framework | Med / med |
 | 27 | Battery lab (charge limit*, health) | v1→later | app → HAL/kernel* | Easy→hard / verify hardware |
 | 28 | Easter eggs (coin rain, About Cali) | v1 | app / Settings overlay | Easy / low |
+| 29 | Monet-max (DerpFest-level dynamic color, DayDream look) | v1→v2→later | app/RRO → SystemUI/Settings → framework | Med→hard / med (see §29) |
 
 \* Charge-limit/bypass depends on Pixel 6 charging HAL/kernel support —
 verify on hardware before promising it anywhere.
@@ -383,7 +384,7 @@ verify on hardware before promising it anywhere.
   them), kill/uninstall in long-press sheet (§12), recents blur/opacity
   sliders *if* recents ever becomes ours, DT2S (double-tap to sleep)
   toggle, edge-light live preview mockup (§4), gradient QS/volume
-  (§20, ROM chrome). Avoid: features split across two settings apps —
+  (§20, ROM chrome), Settings-app Monet depth (§29 Monet-max). Avoid: features split across two settings apps —
   Dream hub (§21) is the single home.
 - **Where:** Sleek for launcher items; SystemUI for QS/volume gradients.
 - **Difficulty/risk:** Medium / low (launcher), medium (SystemUI chrome).
@@ -583,6 +584,338 @@ verify on hardware before promising it anywhere.
 - **Phase:** **v1**, new eggs each release.
 
 ---
+
+## 29. Monet-max — DerpFest-level dynamic color, DayDream look
+
+> **The ask (2026-12-21):** "I want as much Monet as possible
+> like derpfest" — specifically how DerpFest's actual **Settings app
+> itself** is Monet-colored from the wallpaper, not just QS/launcher.
+> **Inspired only:** DayDreamOS keeps its own Midnight Pink identity
+> (`branding/BRANDING.md`), its own Dream Settings hub (§21), and its
+> own controls. No DerpFest code, assets, names, or layout cloning —
+> the steal is the *depth* of dynamic color, credited like every other
+> steal in §§15–18. **Status: spec only.** No build exists; nothing
+> below is compiled, flashed, or tested. Every AOSP/LineageOS name
+> marked *(verify in tree)* must be confirmed against the synced
+> `lineage-24.0` tree before it is relied on — Monet internals have
+> churned every Android release since 12.
+
+### 29.1 The principle: every surface, one palette, pink by default
+
+Stock LineageOS already has Monet (dynamic color) for the parts AOSP
+themes. Monet-max is closing the gaps where surfaces fall back to
+static colors — Settings pages that stay grey/teal, volume panel,
+power menu, lockscreen extras, QS tiles from other apps — and giving
+the user DerpFest/Iconify-grade control over the palette itself,
+natively, no root module required.
+
+- **One palette engine, many surfaces.** A single seed + style
+  generates the tonal palettes; every surface below consumes the same
+  generated roles (primary / secondary / tertiary / surface /
+  surface-container tiers / on-* text roles). No surface invents its
+  own accent. If a surface can't consume generated roles yet, it gets
+  the static Midnight Pink fallback, never stock teal
+  (`branding/BRANDING.md` do/don't).
+- **Dark + pink is the default seed.** Out of the box: dark theme,
+  seed = Dream Pink `#FF5C9E`, Aurora wallpaper (pink ribbon) as the
+  default wallpaper, so even wallpaper extraction lands pink. First
+  boot must look like DayDreamOS before the user touches anything.
+- **Pink Lock (identity option).** A toggle that locks the seed to
+  Dream Pink regardless of wallpaper. Palette *style* (§29.3) and
+  intensity still apply — Pink Lock pins the hue, not the whole look —
+  so Expressive-pink and Monochrome-pink are both possible. Spec
+  default: **Pink Lock ON at first boot**, with a first-run Dream hub
+  card offering one-tap "Follow my wallpaper" (Pink Lock off) with a
+  live preview. Rationale: brand identity survives a wallpaper change
+  the user didn't mean as a re-theme; unlocking is one tap, clearly
+  labeled, never buried. *(Open decision: if we'd rather
+  default to follow-wallpaper, flip the default — Aurora makes both
+  defaults pink on day one.)*
+- **Kill switch / reset.** One "Reset to Midnight Pink" action in the
+  Dream hub: Pink Lock on, Tonal Spot, balanced intensity, all
+  surfaces on, per-app overrides cleared. This is also the rescue
+  lever if a palette ever makes UI unreadable (§29.8).
+
+### 29.2 Surface map — what gets themed, how, and when
+
+| Surface | What Monet colors | Mechanism (lowest rung first) | Phase |
+|---|---|---|---|
+| **Settings app** (`packages/apps/Settings/`, `com.android.settings`) | Dashboard icons/cards, category headers, toggles/sliders, search, About header, Dream hub entry — the DerpFest headline surface | v1: Settings RRO stub (`DayDreamSettingsOverlay`, §29.7) for static defaults + writing the standard theme-customization settings keys so AOSP dynamic color follows the seed. v2: Settings patch where pages hardcode colors / ignore dynamic roles *(verify per-page in tree — Settings has been migrating UI toolkits; some pages may already follow dynamic color and need no patch)* | v1 RRO/keys → v2 patch |
+| **SystemUI chrome** (`frameworks/base/packages/SystemUI/`) | Notification shade background tint, notification cards/actions, status-bar icons tint where appropriate, brightness slider | v1: SystemUI RRO (existing stub) + dynamic-color roles SystemUI already consumes. v2: patch hardcoded shade/notification colors | v1→v2 |
+| **QS tiles** | Tile on/off containers, icon+label on-colors, tile shape corners, gradient option (§20), footer buttons, edit-mode UI | v1: RRO colors + Sleek's own QS tile services tinted from the palette (tiles we own). v2: SystemUI patch for gradient tiles + per-tile-state roles for *all* tiles, including third-party tiles (container is SystemUI-drawn even when the tile service isn't ours) | v1→v2 |
+| **Lockscreen** | Clock color/style accents, notification cards, shortcuts (torch/camera) containers, charging indication, Cali cameo frame (§3/§5) | v1: RRO defaults + Sleek AOD/charge overlay tinted. v2: keyguard patch — security-adjacent, animation/color must never obscure PIN/biometric (§5 rule applies) | v1→v2 |
+| **Volume panel** | Slider track/thumb, stream icons, ringer-mode toggle, expand panel, EQ-bar accent (§20) | v1: RRO. v2: SystemUI volume-dialog patch (gradient slider, per-stream hues derived from tertiary palette — subtle, never rainbow-by-default) | v1→v2 |
+| **Power menu** | Menu card, action icons/containers, emergency button stays semantic-red (never Monet-tinted — safety affordance), Cali header (§20) | v1: RRO. v2: SystemUI/global-actions patch | v1→v2 |
+| **Launcher (Sleek)** | Home/drawer/folders/widgets/dock/search, themed-icon tint (§10), Glance cards, arcade chrome, Dream hub itself | App-level palette engine in Sleek (see §29.5) — no ROM needed; this is the non-ROM fallback and ships first | v1 (APK too) |
+| **Recents / overview** | Task cards frame, clear-all, split-screen divider, app-icon chips | Whoever owns recents: TrebuchetQuickStep in v1 (see `SLEEK_LAUNCHER_ROM_NOTES.md`) → RRO/overlay only; native tinting waits for recents ownership | v1 RRO → later |
+| **System dialogs / toasts / permission prompts** | Dialog containers, buttons, permission-controller UI (`packages/modules/Permission/` *(verify)*) | Framework RRO defaults v1; per-dialog hardcoded colors are framework-patch territory — only if a specific dialog visibly clashes | v1→later |
+| **Setup wizard, About, easter eggs** | Wizard host UI (Cali, §3), About header, egg screens (§28) | Overlay/fork per §3/§28, palette-aware from the start | v1→v2 |
+
+Rules for every surface: semantic colors (error coral, warning amber,
+success mint, emergency red) are **never** Monet-shifted; text roles
+come from generated on-* roles, never raw seed color on a surface;
+light theme gets the same treatment (supported, never the default
+screenshot — branding rule).
+
+### 29.3 Palette styles, seed sources, intensity
+
+**Styles** (Material color scheme variants; exact enum names
+*(verify in tree)* — AOSP `ThemeStyle` / material-color-utilities
+scheme names have drifted between releases):
+
+| Style | Feel | DayDream note |
+|---|---|---|
+| **Tonal Spot** | Balanced, muted, AOSP default | Default with Pink Lock — calm Midnight Pink |
+| **Vibrant** | Saturated, punchy | Neon Rose energy; guard contrast (§29.8) |
+| **Expressive** | Playful hue shifts between palettes | Cali/arcade-adjacent; tertiary drifts furthest |
+| **Fruit Salad** | Multi-hue, candy | Fun with coin-shop themes; easy to make unreadable — preview required |
+| **Rainbow** | Full-spectrum palettes | Maximum chaos option; surfaces stay tonal, accents roam |
+| **Neutral** | Desaturated, grey-forward | "Stealth" DayDream; pink survives only as accent |
+| **Monochrome / Monochromatic** | Single-hue tonal | Pink Lock + Monochrome = the identity flex; also an accessibility-friendly option |
+| **Spritz / Content / Fidelity** *(whichever the tree exposes)* | Low-chroma / wallpaper-faithful | Include if the platform scheme exists; don't fork the color library just to add one |
+
+Style picker UX (crDroid steal, §18): live-preview cards showing a
+mini Settings + QS mockup per style, applied on tap, no reboot,
+undo via Reset (§29.1). Preview before apply is mandatory for
+Fruit Salad / Rainbow.
+
+**Seed sources** (exactly one active; Dream hub shows which):
+
+1. **Pink Lock** — seed pinned to `#FF5C9E` (default, §29.1).
+2. **Wallpaper extraction** — dominant/seed colors extracted from the
+   current wallpaper (home and lock separately if the platform
+   supports split extraction *(verify)*; otherwise home wins and the
+   UI says so). Offer the top extracted candidates as swatches
+   (wallpapers rarely have one obvious color), not just the single
+   auto pick. Re-extract on wallpaper change, debounced, with a
+   "palette updated" preview toast the first time — never silently
+   re-theme mid-task without the user knowing why.
+3. **Preset seeds** — curated swatches (Midnight Pink set from
+   `branding/BRANDING.md` + coin-shop seasonal seeds, §2/§23).
+4. **Custom seed** — HSV picker + hex entry (BlueOS steal, §17) with
+   before/after preview. Validate hex; reject near-white/near-black
+   seeds with an explanation instead of generating a broken palette.
+
+**Intensity.** A Soft / Balanced / Vivid / Max control scaling palette
+chroma (saturation) and, at Max, surface tint strength. Honesty note:
+AOSP dynamic color does not expose a general chroma slider — v1
+approximates intensity by mapping it to style choice (Soft≈Neutral/
+Spritz, Balanced≈Tonal Spot, Vivid≈Vibrant, Max≈Expressive/Vibrant +
+stronger Sleek-side tint). A true continuous intensity slider means
+patching palette generation in framework/SystemUI *(verify where
+`ColorScheme`/dynamic scheme generation lives in tree)* — **v2/later**,
+one change per build. The UI must not promise a slider that secretly
+only switches styles; label v1 as presets.
+
+**Contrast level.** Standard / Medium / High palette contrast
+(Material contrast levels) if the tree's scheme generation supports
+it *(verify)*; High contrast + system high-contrast/accessibility
+settings always win over Monet choices (§29.8).
+
+**Dark/light + pure black.** Monet applies in both modes; dark is
+default. Pure-black (Void `#000000`) surfaces option keeps OLED-true
+backgrounds while containers/accents stay Monet-tinted — surface
+roles collapse toward black, on-roles unchanged. This is a
+surface-role override, not a separate theme.
+
+### 29.4 Per-surface toggles and per-app Monet
+
+**Per-surface toggles** (Dream hub, §29.6): Settings / SystemUI+QS /
+Lockscreen / Volume / Power menu / Launcher / Recents, each
+Monet-on or static-Midnight-Pink. Implementation reality: RROs are
+per-target-package, so v1 toggles map naturally to enabling/disabling
+that surface's overlay + whether Sleek applies its engine. Surfaces
+sharing SystemUI (QS/volume/power/lockscreen) can only split cleanly
+once v2 SystemUI patches read per-surface settings keys — v1 groups
+them as one "SystemUI" toggle and the UI says so; v2 splits them.
+Toggling must never require reboot for app/RRO surfaces; if a surface
+needs a SystemUI restart, say so in the toggle subtitle instead of
+pretending it applied.
+
+**Per-app Monet** — honest tiers, because arbitrary apps cannot be
+recolored by wishful thinking:
+
+- **Tier A — dynamic-color apps (free):** apps using Material You
+  dynamic color APIs follow the system seed/style automatically.
+  Monet-max's job is just setting seed/style correctly system-wide.
+  Most Google/system apps land here.
+- **Tier B — our apps (full control):** Sleek, Dream hub, arcade,
+  DayDream wallpapers/widgets consume the palette engine directly,
+  including per-app seed override (e.g. arcade always Neon Rose).
+- **Tier C — system apps with hardcoded colors (patch/overlay):**
+  Settings, Permission controller, SetupWizard, etc. — RRO first,
+  targeted patch only where RRO can't reach (§29.5). Each app is its
+  own build change; no bulk "theme everything" patch.
+- **Tier D — third-party apps without dynamic color (not promised):**
+  recoloring arbitrary apps needs resource interception / runtime
+  hooking (Xposed/Iconify-module territory) or generated per-app
+  overlays — fragile, per-app breakage, update-hostile. **Out of
+  scope for v1/v2.** What we *can* offer per-app (§26 sheet): themed
+  icon tint (§10), force-dark where the platform compat path allows
+  *(verify)*, notification/edge-light color (§4), and "exclude from
+  Monet" for Tier A apps only if the platform supports per-app
+  dynamic-color opt-out *(verify — if it doesn't, don't fake it)*.
+  Per-app seed overrides for Tier A apps = framework research,
+  **later**, only with a proven fallback.
+
+Per-app sheet (§26) gains a Monet row: Follow system / Pink Lock /
+Exclude (Tier A, if supported) / icon-tint color. Default: follow.
+
+### 29.5 Where it lives — RRO vs patch, privilege, phase
+
+Preference order is the doc's privilege ladder: app → priv-app →
+RRO → SystemUI/Settings patch → framework patch. Monet specifics:
+
+| Piece | Tree location *(verify names in tree)* | Mechanism | Privilege | Phase |
+|---|---|---|---|---|
+| Sleek palette engine (extract wallpaper colors, generate palettes, theme launcher/hub/widgets/arcade) | Sleek module (`packages/apps/SleekLauncher/` in ROM; same code in APK) | App code; wallpaper colors via `WallpaperManager` colors API; palette generation via bundled material-color-utilities (open-licensed; keep license file) | Regular app (priv-app in ROM, but engine needs no privilege) | **v1**, ships in APK first |
+| Seed/style defaults (dark, Dream Pink seed, Tonal Spot) | `vendor/daydreamos/overlay/` + SettingsProvider defaults overlay | Static RRO + default settings values for theme-customization keys *(verify key names — candidates in §29.7 stub)* | Product-partition static RRO (platform/product signing per tree rules) | **v1** |
+| Framework defaults (accent fallback, icon shape, dialog defaults) | RRO targeting `android` (`DayDreamFrameworkOverlay` stub exists) | Static RRO over `frameworks/base/core/res` resources | Static RRO | **v1** |
+| SystemUI/QS/lockscreen/volume/power colors | RRO targeting `com.android.systemui` (`DayDreamSystemUIOverlay` stub exists) | Static RRO over SystemUI resources | Static RRO | **v1** |
+| Settings colors/defaults | RRO targeting `com.android.settings` (`DayDreamSettingsOverlay` stub added with this spec) | Static RRO over `packages/apps/Settings` resources | Static RRO | **v1** |
+| Dream hub Monet controls writing theme keys | Sleek/Dream hub (priv-app in ROM) | Write standard theme-customization settings keys; toggle mutable overlays if used | Priv-app allowlist for the specific permissions *(verify: writing secure settings / overlay toggling are signature-level — allowlist exactly what's needed, nothing blanket)*. APK fallback: controls theme Sleek only + deep-link to system wallpaper/style picker | **v1** (ROM), APK subset |
+| Wallpaper/style picker integration | `packages/apps/ThemePicker` / WallpaperPicker2 *(verify module name)* | Prefer *not* forking: Dream hub is the picker; stock picker keeps working and both write the same keys (last writer wins, hub re-reads on open) | — | v1 (no fork) |
+| Settings pages ignoring dynamic roles | `packages/apps/Settings/` (+ SettingsLib) | Targeted patches, one page-group per build | Platform app patch | **v2** |
+| QS gradient tiles, volume gradient, power-menu layout, lockscreen clock tint | `frameworks/base/packages/SystemUI/` | SystemUI patches, one surface per build (§20 overlap — Monet color roles land with the §20 restyle, not as a second competing patch) | Platform | **v2** |
+| True intensity (chroma) slider, contrast levels if absent | Palette generation in framework/SystemUI *(verify)* | Framework/SystemUI patch to scheme generation | Platform/framework | **v2–later** |
+| Per-surface SystemUI splits, per-app seed overrides | SystemUI + `frameworks/base/services/core/` (overlay/wallpaper/UiMode services *(verify)*) | Framework patch reading DayDream settings keys | Framework | **later** |
+| Mutable (user-toggleable) overlay packs, coin-shop Monet presets | `vendor/daydreamos/overlay/` + Sleek shop (§2/§23) | Non-static RROs toggled via OverlayManager; presets as `.dream` packs (§23) carrying seed/style/intensity/surface toggles | Priv-app + overlay permission allowlist *(verify)* | v1 presets (settings-only) → v2 overlay packs |
+
+**RRO vs patch decision rule:** if the color is a *resource*, RRO it.
+If the color is *computed* (hardcoded in code, gradient stops,
+state-dependent logic), it's a patch — and patches wait for v2, land
+one surface per build, boot-test each (`FLASH_SAFETY.md` §0/§8).
+Never fork ThemePicker/Settings wholesale for color; small patches
+rebase, forks rot.
+
+**Build order inside Monet-max** (each step its own build once builds
+exist): (1) Sleek engine in APK → (2) RRO defaults + seed keys →
+(3) Dream hub controls → (4) Settings RRO → (5) SystemUI RRO →
+(6) v2 Settings patch → (7) v2 QS patch → (8) volume → (9) power →
+(10) lockscreen → (11) intensity/framework. Steps 1–5 are v1 and
+none of them can bootloop the phone by themselves if values are sane
+(§29.8); steps 6+ are gated like all v2 work.
+
+### 29.6 Dream Settings hub — Iconify-grade controls, built in
+
+Iconify is the reference for *control granularity* (per-element
+color/shape controls people install root modules for); DayDreamOS
+builds the equivalent natively in the Dream hub (§21, Look category →
+**Monet** screen). No Xposed, no root, no third-party module needed
+on DayDreamOS; on other ROMs the APK version controls Sleek surfaces
+only and says so.
+
+Monet screen contents:
+
+- **Preview header:** live mini-mockups (Settings page, QS shade,
+  lockscreen) rendered from the current palette — updates as controls
+  move, before anything is applied system-wide.
+- **Seed:** Pink Lock toggle, Follow wallpaper (+ extracted swatches),
+  preset swatches, custom HSV/hex (§29.3).
+- **Style:** preview cards for every style in §29.3.
+- **Intensity:** Soft/Balanced/Vivid/Max presets (v1) → slider (v2+).
+- **Mode:** Dark (default) / Light / Follow system; Pure black toggle.
+- **Surfaces:** per-surface toggles (§29.4) with honest grouping.
+- **Elements** (Iconify-style, as surfaces allow): QS tile shape +
+  corner radius, QS gradient on/off + direction, status-bar icon tint,
+  volume slider style, lockscreen clock color, notification card tint
+  strength, themed-icon tint strength (§10). Each element control
+  labels its phase — controls for v2 surfaces appear only when the
+  surface ships, never as dead toggles.
+- **Per-app:** link to §26 per-app sheet Monet row.
+- **Presets:** save/load/share Monet presets via `.dream` packs (§23);
+  coin-shop presets are cosmetics (§2) — the controls themselves are
+  always free (golden rule 2).
+- **Reset to Midnight Pink** (§29.1) + export/import in settings JSON
+  (§17) with schema versioning.
+
+Every control: search-indexed (§21), resettable, previewed. No Monet
+control lives anywhere else — stock Settings wallpaper/style entries
+deep-link here in v2 (§21 rule: no feature in two places).
+
+### 29.7 Safe stubs (TODO only — nothing here builds or runs)
+
+Added with this spec, all commented/inert, following the existing
+stub pattern (`vendor/daydreamos/features/README.md`):
+
+- `vendor/daydreamos/config/monet_max.mk` — commented packaging
+  switches: overlay packages, candidate theme-customization default
+  keys, phase notes. Not inherited by `common.mk`.
+- `vendor/daydreamos/overlay/DayDreamSettingsOverlay/` — skeleton RRO
+  targeting `com.android.settings` (manifest + commented
+  `Android.bp` + placeholder `colors.xml`), mirroring the existing
+  framework/SystemUI overlay stubs. Not in `PRODUCT_PACKAGES`;
+  resource names unverified placeholders.
+
+Candidate settings keys to verify in tree before any use (names from
+AOSP theme customization; LineageOS may add/rename): theme style,
+system palette / seed color, accent color, wallpaper color source,
+dark-mode and contrast keys. The stub file lists them as comments
+only — **do not ship guessed keys**; a wrong key fails silently and
+the feature looks broken, a wrong overlay resource can break the
+build or the target app.
+
+### 29.8 Risks, fragility, rescue
+
+- **Per-release fragility (highest risk).** Monet internals, Settings
+  UI toolkit, SystemUI shade/QS code, and overlay resource names
+  churn every Android/LineageOS release. Mitigation: RRO-first (renames
+  fail build/silently, not bootloop — and silent failure is caught by
+  a per-release surface checklist screenshot pass), patches kept
+  small and per-surface, re-verify every *(verify in tree)* name on
+  each branch bump (`vendor/daydreamos/overlay/README.md` rule).
+- **Contrast / accessibility.** Vivid/Fruit Salad/Rainbow + custom
+  seeds can generate unreadable combinations; wallpaper extraction
+  can pick a seed whose tonal palettes fight dark surfaces.
+  Guardrails: text only on generated on-* roles; minimum contrast
+  check in the Dream hub preview (warn + one-tap fix to a safe style);
+  system high-contrast, color-correction, and font/display-size
+  settings override Monet; semantic colors never tinted (§29.2);
+  Monochrome + High contrast is the documented safe combo. Never
+  encode meaning in hue alone (QS on/off also differs in icon/label
+  weight, not just color).
+- **Overlay conflicts.** User-installed Iconify/root modules, GApps
+  overlays, or another ROM-customization pack targeting the same
+  packages can fight DayDream RROs (priority wins, results look
+  random). Mitigation: documented overlay priorities, Dream hub
+  "overlay health" line listing active overlays on our targets
+  *(verify OverlayManager query permissions)*, and support docs that
+  ask about modules first. DayDreamOS never requires those modules;
+  if the user runs them, their module wins and we say so.
+- **Bootloop / crash-loop surfaces.** Static RRO with sane values:
+  low risk. Real risks: framework-res RRO with malformed values,
+  SystemUI patch crash-looping the shade/lockscreen (phone boots,
+  UI unusable — feels like a bootloop), Settings patch crash on open,
+  palette generation edge cases (seed near black/white) crashing
+  SystemUI on wallpaper change. Mitigation: one change per build
+  (`FLASH_SAFETY.md`), seed validation (§29.3), wallpaper-change
+  palette update must be crash-isolated with fallback to last-good
+  palette, boot-test + wallpaper-swap test in the per-build checklist.
+- **Rescue.** In order: (1) Dream hub Reset to Midnight Pink;
+  (2) `adb shell cmd overlay disable <overlay>` for the suspect RRO
+  *(verify exact overlay ids in tree)*; (3) safe mode (third-party
+  overlays/modules out of the equation); (4) reflash last known-good
+  build; (5) stock factory image. Full path: `FLASH_SAFETY.md` §9.
+  Monet must never touch bootloader/vbmeta/persist — it can't brick
+  the phone if §29.5 phasing is respected; worst case is an ugly or
+  crash-looping UI with a known rescue.
+- **Identity drift.** Follow-wallpaper + Rainbow can make DayDreamOS
+  unrecognizable (no pink anywhere). That's the user's right — but
+  Pink Lock default + Reset keep the brand one tap away, and release
+  screenshots always show Midnight Pink (branding rule).
+- **Battery/perf.** Palette generation on wallpaper change only;
+  negligible. Live-preview rendering in Dream hub is UI-thread work —
+  keep mockups cheap, no continuous animation.
+
+### 29.9 Fallback (golden rule 1)
+
+Sleek Launcher APK on any ROM: full palette engine for launcher, hub,
+widgets, arcade, themed icons, QS tile services we own, AOD/charge
+overlays — plus writing nothing system-wide it doesn't have
+permission for. The ROM adds Settings/SystemUI/framework surfaces and
+native controls. If the ROM route stalls, Monet-max still exists
+where the user looks most: the home screen.
+
 
 ## Explicitly NOT wild (out of scope, on purpose)
 

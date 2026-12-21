@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- STUB values: Midnight Pink palette from branding/BRANDING.md.
+     TODO(verify-in-tree): these resource NAMES are placeholders.
+     Replace with the real Settings resource names from the synced
+     lineage-24.0 tree before enabling this overlay; do not ship
+     guessed names. Dynamic (Monet) colors are generated at runtime
+     from the seed — this overlay only carries static defaults /
+     fallbacks for surfaces that do not consume dynamic roles yet.
+     Palette itself is final:
+       Dream Pink #FF5C9E, Neon Rose #FF2E88, Blush #FFB3D1,
+       Plum #7A1E4D, Midnight #0B0B10, Dusk #16161F, Moonlight #F5F2F7 -->
+<resources>
+    <!-- <color name="TODO_verify_settings_accent_color_name">#FF5C9E</color> -->
+</resources>

@@ -62,6 +62,7 @@ privilege needed, difficulty, phase, and a non-ROM fallback — is in
 | 💊 **Dream Capsule** | Dynamic Island-style pill around the punch-hole: music + EQ, timer, call, recording, coin earns |
 | 🪭 **Hold-Back fan menu + edge sidebar** | 3-slot radial actions, sidebar with drag-to-floating-window |
 | 🎨 **Themed icons for all apps + transition picker** | Generated monochrome icons even for third-party apps, icon shape lab, app/page transition styles with live preview |
+| 🌈 **Monet-max** | DerpFest-depth dynamic color with a DayDream look: Settings app, SystemUI, QS tiles, lockscreen, volume panel, power menu, and launcher all follow one palette — palette styles (Tonal Spot, Vibrant, Expressive, Fruit Salad, Rainbow, Monochrome…), wallpaper extraction or custom seed, intensity presets, per-surface toggles, Iconify-grade controls built into the Dream hub, and **Pink Lock** (seed pinned to Dream Pink, dark+pink by default). Spec: `WILD_FEATURES.md` §29 |
 | 🕹️ **Dream Game Space + privacy extras** | Per-game profiles, FPS/thermal overlay, sensor/clipboard access timeline |
 | 🧭 **Best steals, credited** | Niagara Wave Alphabet + inline notifications, DerpFest Caddy drawer + wallpaper carousel, BlueOS resizable folders + frosted widgets, crDroid live-preview pickers |
 
@@ -129,6 +130,7 @@ One device, done properly, before any expansion talk.
 | DayDreamOS layer: launcher, theme, wallpapers, boot anim | ⏳ After first build |
 | Wild features v1 (arcade/coins, Cali, steals — `WILD_FEATURES.md`) | 📋 Specced — after v1 layer boots |
 | Wild features v2 (SystemUI: capsule, edge/charge native, AOD) | 📋 Specced — one per build, later |
+| Monet-max (Settings/SystemUI/QS/lockscreen/volume/power/launcher dynamic color, Pink Lock — `WILD_FEATURES.md` §29) | 📋 Specced — v1 app/RRO, v2 Settings/SystemUI patches, later framework |
 | Flash-test on a real Pixel 6, fix what breaks | ⏳ After first build |
 | Signed public release + OTA | ⏳ Later — keys generated once, backed up properly |
 
@@ -215,6 +217,7 @@ daydreamos/
 ├── vendor/daydreamos/            vendor additions skeleton (merge into tree)
 │   ├── config/common.mk          product packages + properties
 │   ├── config/wild_features.mk   wild-features packaging stub (inactive)
+│   ├── config/monet_max.mk       Monet-max packaging stub (inactive, §29)
 │   ├── features/                 wild-features stub index
 │   ├── permissions/              priv-app allowlist template (inactive)
 │   ├── overlay/                  resource overlay notes

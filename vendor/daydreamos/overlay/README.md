@@ -17,6 +17,9 @@ preference:
   (`config_defaultNightMode` / SettingsProvider defaults), default
   wallpaper reference
 - SystemUI: QS tile accent, lockscreen clock style defaults
+- Settings: Monet-max defaults for the Settings app itself
+  (`WILD_FEATURES.md` §29; stub `DayDreamSettingsOverlay/`,
+  packaging stub `../config/monet_max.mk`)
 - SettingsProvider: `def_brightness`, night mode default, accent defaults
 - Launcher defaults are handled inside Sleek Launcher itself (Midnight
   Pink preset is already its default) — no overlay needed

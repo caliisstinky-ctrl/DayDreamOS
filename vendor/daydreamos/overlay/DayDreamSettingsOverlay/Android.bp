@@ -1,0 +1,15 @@
+// DayDreamOS Settings RRO overlay — STUB, NOT BUILT.
+// Spec: WILD_FEATURES.md section 29 (Monet-max: Settings app itself
+// Monet-colored from the seed/wallpaper, DerpFest-depth, DayDream look).
+// Not listed in PRODUCT_PACKAGES anywhere; resource names in res/values
+// are CANDIDATES to verify against the synced lineage-24.0 tree before
+// enabling. Renamed resources fail silently or break the build. Pages
+// that hardcode colors instead of consuming dynamic roles need v2
+// Settings patches (patches/README.md), not bigger overlays.
+//
+// TODO(verify-in-tree): confirm runtime_resource_overlay usage and
+// certificate requirements for product overlays in lineage-24.0.
+// runtime_resource_overlay {
+//     name: "DayDreamSettingsOverlay",
+//     product_specific: true,
+// }

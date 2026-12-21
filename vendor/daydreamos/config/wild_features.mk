@@ -36,6 +36,8 @@
 #     ro.daydreamos.wild.coins=1 \
 #     ro.daydreamos.wild.cali=1
 
+# Monet-max (#29) packaging stub: see monet_max.mk in this directory.
+
 # --- v1: RRO overlays (#20 QS colors, framework defaults) --------------------
 # Overlay skeletons live in ../overlay/DayDreamFrameworkOverlay and
 # ../overlay/DayDreamSystemUIOverlay. They are NOT built until added here
