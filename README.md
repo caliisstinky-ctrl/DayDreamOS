@@ -132,6 +132,7 @@ One device, done properly, before any expansion talk.
 | Flash-test on a real Pixel 6, fix what breaks | ⏳ After first build |
 | Signed public release + OTA | ⏳ Later — keys generated once, backed up properly |
 
+Flash-safety gates (bugs expected, bricks avoided): [`FLASH_SAFETY.md`](FLASH_SAFETY.md) ·
 Full road: [`CHECKLIST.md`](CHECKLIST.md) ·
 First-build day playbook: [`FIRST_BUILD_PLAYBOOK.md`](FIRST_BUILD_PLAYBOOK.md) ·
 Launcher integration notes: [`SLEEK_LAUNCHER_ROM_NOTES.md`](SLEEK_LAUNCHER_ROM_NOTES.md)
@@ -204,6 +205,7 @@ daydreamos/
 ├── FIRST_BUILD_PLAYBOOK.md       Crave approval-day playbook
 ├── SLEEK_LAUNCHER_ROM_NOTES.md   launcher-in-ROM integration notes
 ├── WILD_FEATURES.md              wild OS features spec (planned, phased)
+├── FLASH_SAFETY.md               brick-prevention gates + rescue path
 ├── branding/
 │   ├── BRANDING.md               visual identity guide
 │   ├── wallpapers/               Aurora (default), Contour Moon, Nebula Halo
