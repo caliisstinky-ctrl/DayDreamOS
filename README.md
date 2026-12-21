@@ -206,6 +206,13 @@ daydreamos/
 If you use this project or any part of it in your own ROM, give proper
 credits — and keep them upstream, too.
 
+## ☕ Support
+
+DayDreamOS is free and open source. If you want to help keep development
+(and Muse credits) topped up, you can tip on Ko-fi:
+**[ko-fi.com/funsizedcali](https://ko-fi.com/funsizedcali)**.
+No pressure — stars, testing, and bug reports help just as much.
+
 ## 📄 License
 
 DayDreamOS additions are intended to be free and open source.
