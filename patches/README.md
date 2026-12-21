@@ -24,3 +24,32 @@ small — every patch is rebase work on each LineageOS update.
 - One logical change per commit, message explains why.
 - Note the upstream branch each patch was written against.
 - After each LineageOS sync, rebuild and boot-test before adding more.
+
+## Wild-features patches (spec: `../WILD_FEATURES.md`)
+
+Planned only — none of these exist as patches yet. Phase v1 = app/overlay
+(no patch needed, ships in Sleek Launcher), v2 = SystemUI, later =
+framework. Every feature keeps its Sleek-APK fallback; see the spec for
+fallback, privilege, and risk detail per feature.
+
+| # | Patch / feature | Where | Difficulty | Phase |
+|---|-------|-------|-----------|-------|
+| 13 | El Phantom arcade + Phantom Coins/shop baked in | Sleek module (priv-app) | Easy | v1 (no patch) |
+| 14 | Cali mascot widget + empty-states | Sleek module | Easy | v1 (no patch) |
+| 15 | Cali lockscreen/AOD/capsule cameos | SystemUI | Medium | v2 |
+| 16 | Dream Capsule (Dynamic Island-style) | SystemUI status bar | Hard | v2 |
+| 17 | Hold-Back fan menu (native) | framework input / SystemUI | Medium–Hard | v2 |
+| 18 | Edge sidebar native + floating windows | framework WM + SystemUI/recents | Hard | v2–later |
+| 19 | App transition picker (native) | framework window animations / QuickStep | Hard | later |
+| 20 | Dream Game Space (native hooks) | SystemUI / GameManagerService *(verify)* | Medium | v2 |
+| 21 | Privacy dashboard extras (full) | Settings + Permission module | Medium | v2 |
+| 22 | AOD native doze (Cali AOD, edge pulse) | SystemUI doze | Medium | v2 |
+| 23 | QS/volume/power-menu restyle | RRO (v1) → SystemUI (v2) | Easy→Medium | v1–v2 |
+| 24 | Dream Settings hub in system Settings | Settings app | Medium | v2 |
+| 25 | Screenshot extras / clipboard history | SystemUI / framework clipboard | Medium–Hard | v2–later |
+| 26 | Per-app Hz/dark enforcement | framework display/compat *(verify)* | Medium | v2 |
+
+Vendor stubs for the v1 pieces (all commented out, nothing wired in):
+`vendor/daydreamos/config/wild_features.mk`,
+`vendor/daydreamos/overlay/DayDream{Framework,SystemUI}Overlay/`,
+`vendor/daydreamos/permissions/`.

@@ -48,3 +48,9 @@ PRODUCT_PROPERTY_OVERRIDES += \
 
 # --- Overlays -----------------------------------------------------------------
 # PRODUCT_PACKAGE_OVERLAYS += vendor/daydreamos/overlay
+
+# --- Wild features -------------------------------------------------------------
+# Spec: WILD_FEATURES.md (repo root). Packaging stubs, all commented out,
+# live in config/wild_features.mk — do NOT inherit it until pieces are
+# verified against the synced tree and enabled one per build.
+# $(call inherit-product, vendor/daydreamos/config/wild_features.mk)

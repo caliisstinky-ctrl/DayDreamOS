@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  DayDreamOS priv-app permissions allowlist TEMPLATE for Sleek Launcher
+  (com.sleeklauncher.app) — STUB, NOT INSTALLED.
+
+  Spec: WILD_FEATURES.md; audit: SLEEK_LAUNCHER_ROM_NOTES.md section 3.
+  A priv-app only receives signature|privileged permissions that are
+  explicitly allowlisted here; a missing entry means the permission is
+  silently not granted. Every entry below is commented out on purpose:
+  verify each permission name + protection level against the synced
+  lineage-24.0 tree, uncomment only what Sleek actually needs, and
+  boot-test. Granting permissions Sleek does not use is attack surface.
+
+  Install path when ready (see config/wild_features.mk):
+    $(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-com.sleeklauncher.app.xml
+-->
+<permissions>
+    <privapp-permissions package="com.sleeklauncher.app">
+        <!-- TODO(verify-in-tree): candidates from the ROM-notes audit.
+             Do not enable wholesale.
+        <permission name="android.permission.BIND_APPWIDGET"/>
+        <permission name="android.permission.PACKAGE_USAGE_STATS"/>
+        <permission name="android.permission.WRITE_SETTINGS"/>
+        <permission name="android.permission.SYSTEM_ALERT_WINDOW"/>
+        -->
+    </privapp-permissions>
+</permissions>

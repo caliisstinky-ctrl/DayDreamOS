@@ -48,6 +48,28 @@ with monthly security patches underneath.
 | 🔓 **Root-friendly** | `userdebug` build, Magisk-friendly, deep root toolbox in the launcher. No anti-root nonsense |
 | 🕊️ **FOSS, no strings** | Source public, no proprietary additions of our own. Google apps are *not* included — flash a GApps package separately if you want them, same as LineageOS |
 
+### 🌀 Planned wild features *(spec'd, not built)*
+
+The tame list above is v1's floor, not the ceiling. The full wild
+backlog — each feature specced with where it lives in the tree,
+privilege needed, difficulty, phase, and a non-ROM fallback — is in
+[`WILD_FEATURES.md`](WILD_FEATURES.md). Headliners, all **planned**:
+
+| | |
+|---|---|
+| 👻 **El Phantom arcade + Phantom Coins** | Arcade baked into the ROM/launcher, one coin balance across OS + arcade, add-on shop (cosmetics only — base stays free, coins never sold) |
+| 🍡 **Cali, system-wide** | Marshmallow mascot (low taper fade, gold Jesus piece, Cadillac-emblem shoes, Nothing earbuds): home widget, lockscreen/AOD cameos, charge-animation star, unlockable outfits |
+| 💊 **Dream Capsule** | Dynamic Island-style pill around the punch-hole: music + EQ, timer, call, recording, coin earns |
+| 🪭 **Hold-Back fan menu + edge sidebar** | 3-slot radial actions, sidebar with drag-to-floating-window |
+| 🎨 **Themed icons for all apps + transition picker** | Generated monochrome icons even for third-party apps, icon shape lab, app/page transition styles with live preview |
+| 🕹️ **Dream Game Space + privacy extras** | Per-game profiles, FPS/thermal overlay, sensor/clipboard access timeline |
+| 🧭 **Best steals, credited** | Niagara Wave Alphabet + inline notifications, DerpFest Caddy drawer + wallpaper carousel, BlueOS resizable folders + frosted widgets, crDroid live-preview pickers |
+
+Phasing is honest: **v1** = launcher/priv-app/overlay level (most of it
+also ships in the Sleek Launcher APK on any ROM), **v2** = SystemUI-native
+(edge lighting, charge, capsule, AOD), **later** = framework/recents work.
+None of it jumps the queue ahead of a stock LineageOS build that boots.
+
 ## 🖼️ Showcase
 
 Wallpaper pack (1080×2400, made for the Pixel 6). **Aurora** is the
@@ -105,6 +127,8 @@ One device, done properly, before any expansion talk.
 | Crave.io FOSS build server application | 🟡 Submitted — waiting on reply |
 | First stock LineageOS 24.0 build (sanity check) | ⏳ Blocked on build server |
 | DayDreamOS layer: launcher, theme, wallpapers, boot anim | ⏳ After first build |
+| Wild features v1 (arcade/coins, Cali, steals — `WILD_FEATURES.md`) | 📋 Specced — after v1 layer boots |
+| Wild features v2 (SystemUI: capsule, edge/charge native, AOD) | 📋 Specced — one per build, later |
 | Flash-test on a real Pixel 6, fix what breaks | ⏳ After first build |
 | Signed public release + OTA | ⏳ Later — keys generated once, backed up properly |
 
@@ -179,6 +203,7 @@ daydreamos/
 ├── CHECKLIST.md                  today → first bootable build
 ├── FIRST_BUILD_PLAYBOOK.md       Crave approval-day playbook
 ├── SLEEK_LAUNCHER_ROM_NOTES.md   launcher-in-ROM integration notes
+├── WILD_FEATURES.md              wild OS features spec (planned, phased)
 ├── branding/
 │   ├── BRANDING.md               visual identity guide
 │   ├── wallpapers/               Aurora (default), Contour Moon, Nebula Halo
@@ -187,6 +212,9 @@ daydreamos/
 │   └── daydreamos.xml            extra repos for .repo/local_manifests/
 ├── vendor/daydreamos/            vendor additions skeleton (merge into tree)
 │   ├── config/common.mk          product packages + properties
+│   ├── config/wild_features.mk   wild-features packaging stub (inactive)
+│   ├── features/                 wild-features stub index
+│   ├── permissions/              priv-app allowlist template (inactive)
 │   ├── overlay/                  resource overlay notes
 │   ├── bootanimation/            boot animation placeholder
 │   └── sepolicy/                 SELinux policy placeholder
