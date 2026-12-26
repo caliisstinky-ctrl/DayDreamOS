@@ -1,26 +1,55 @@
 <div align="center">
 
-<img src="branding/bootanimation/boot-keyframe.svg" alt="DayDreamOS — glowing pink crescent moon and star on black" width="300" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/daydreamos-banner.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/daydreamos-banner-light.svg">
+  <img alt="DayDreamOS — Your phone, daydreaming." src="assets/daydreamos-banner.svg" width="100%">
+</picture>
 
-# DayDreamOS
+### Your phone, daydreaming.
 
-### Your phone, daydreaming in pink.
+![version](https://img.shields.io/badge/version-pre--release-A78BFA?style=flat-square&labelColor=0B0714) ![Android](https://img.shields.io/badge/Android-8.0%2B-A78BFA?style=flat-square&labelColor=0B0714) ![license](https://img.shields.io/badge/license-MIT-A78BFA?style=flat-square&labelColor=0B0714) ![by](https://img.shields.io/badge/by-Cali-FF5CA8?style=flat-square&labelColor=0B0714)
 
-A free and open-source Android 17 ROM for the Google Pixel 6,
-based on LineageOS 24.0 — dark by default, pink accents,
-and a launcher with real customization built in, not bolted on.
+[Status](https://github.com/caliisstinky-ctrl/DayDreamOS) · [Features](#features) · [Install](#install) · [Screenshots](#screenshots) · [Support](#support)
 
-![Android 17](https://img.shields.io/badge/Android-17-FF5C9E?style=flat-square&labelColor=0B0B10)
-![Base LineageOS 24.0](https://img.shields.io/badge/Base-LineageOS%2024.0-FF5C9E?style=flat-square&labelColor=0B0B10)
-![Device oriole](https://img.shields.io/badge/Device-oriole%20(Pixel%206)-FF5C9E?style=flat-square&labelColor=0B0B10)
-![Status pre-release](https://img.shields.io/badge/Status-Pre--release-FBBF24?style=flat-square&labelColor=0B0B10)
-![FOSS](https://img.shields.io/badge/FOSS-Yes-FF5C9E?style=flat-square&labelColor=0B0B10)
-
-[Highlights](#-highlights) · [Showcase](#-showcase) · [Device support](#-device-support) · [Status](#-status--roadmap) · [Install](#-install-when-builds-exist) · [Build it yourself](#-build-it-yourself) · [Credits](#-credits)
-
-*Vibe coded by caliisstinky-ctrl with Muse, your personal agent.*
+*Vibe coded by Cali + Cali's Musekick.*
 
 </div>
+
+---
+
+## Features
+
+| | |
+|---|---|
+| **LineageOS base** | Android 17 for Pixel 6 (oriole), clean base, monthly patches underneath. |
+| **SleekLauncher built in** | Deep customization out of the box, not bolted on. |
+| **Phantom Violet identity** | True-black AMOLED, violet glass, pink micro accent. |
+| **Root-friendly** | Magisk-friendly, deep root toolbox in the launcher. |
+| **FOSS, no strings** | No proprietary additions of our own. GApps are your choice, flashed separately. |
+| **Honest status** | Pre-release: no build to download yet, and this page says so. |
+
+## Install
+
+> [!TIP]
+> There is no build yet. Star or watch the repo and check Releases — when a build exists, flashing steps land here first.
+
+## Screenshots
+
+<!-- Real device screenshots go here before publishing. Do not mock these up:
+     capture on a Pixel, drop PNGs in assets/screenshots/, and list them below. -->
+
+| Home | Settings | Detail |
+|---|---|---|
+| _screenshot pending_ | _screenshot pending_ | _screenshot pending_ |
+
+## Honest notes
+
+> [!NOTE]
+> Nothing has been compiled, flashed, or tested on hardware yet. Bugs are expected; bricks are what the safety gates exist to prevent.
+
+<details>
+<summary><b>Full changelog and deep feature list</b></summary>
 
 > [!WARNING]
 > **Pre-release — there is no build to download yet.** DayDreamOS is in
@@ -265,3 +294,24 @@ source-available prep work.
 *Vibe coded with Muse, your personal agent.*
 
 </div>
+
+</details>
+
+<details>
+<summary><b>Credits and inspirations</b></summary>
+
+LineageOS, DerpFest, Evolution X, and Resurrection Remix — feature patterns studied, identity original.
+
+Design system: Phantom Violet AMOLED — true black, violet glass, purple
+accent, pink micro accent only.
+
+</details>
+
+## Support
+
+Free and open source, forever. If it helps you, a tip helps fund more
+build time: [ko-fi.com/funsizedcali](https://ko-fi.com/funsizedcali)
+
+## License
+
+MIT © 2026 Cali
