@@ -1,10 +1,10 @@
-# Sleek Launcher — ROM-readiness audit for DayDreamOS
+# Sleek Launcher — ROM-readiness audit for SleekOS
 
-Audit of `~/workspace/sleek-launcher/` as the future default HOME app in
-DayDreamOS (LineageOS 24.0 / Android 17, Pixel 6 `oriole`). Read-only audit;
+Audit of `~/sleek-launcher/` as the future default HOME app in
+SleekOS (LineageOS 24.0 / Android 17, Pixel 6 `oriole`). Read-only audit;
 no launcher code was modified. Companion docs: `BUILD.md`,
-`vendor/daydreamos/config/common.mk` (expects module `SleekLauncher`,
-package `com.sleeklauncher.app`), `local_manifests/daydreamos.xml`
+`vendor/sleekos/config/common.mk` (expects module `SleekLauncher`,
+package `com.sleeklauncher.app`), `local_manifests/sleekos.xml`
 (launcher project currently commented out), `patches/README.md` patch #2,
 `FIRST_BUILD_PLAYBOOK.md` §8.
 
@@ -62,7 +62,7 @@ not confirmed 24.0 facts.
 | Platform-signed | priv-app + `certificate: "platform"` | Additionally holds pure `signature` permissions; same signer as framework | Couples launcher updates to the ROM signing keys forever (§8); a platform-signed HOME app is a big trust commitment; only do it if a needed permission is signature-only |
 
 Recommendation: **`/product/priv-app`, signed with the ROM's default dev
-certificate initially** (test-keys for test builds; the DayDreamOS release
+certificate initially** (test-keys for test builds; the SleekOS release
 key flow from BUILD.md §4 for releases). Sleek's current permission set
 doesn't obviously require platform signature — see §2. Revisit
 platform-signing only if a concrete feature needs a signature-only
@@ -104,7 +104,7 @@ Not declared, worth deciding explicitly:
 
 Privileged permissions are only granted to priv-apps that are explicitly
 allowlisted. Ship an XML in the product partition, e.g.
-`vendor/daydreamos/config/privapp-permissions-com.sleeklauncher.app.xml`
+`vendor/sleekos/config/privapp-permissions-com.sleeklauncher.app.xml`
 installed to `$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/`:
 
 ```xml
@@ -153,7 +153,7 @@ Settings — acceptable for v1 if it's a conscious choice, surprising if not:
    pre-grants listeners for its own components in the 24.0 tree and copy
    that mechanism. Also consider: pre-granting notification access to the
    launcher by default is a privacy decision — edge lighting is a headline
-   DayDreamOS feature, so pre-granting with a clear first-run explanation
+   SleekOS feature, so pre-granting with a clear first-run explanation
    and easy revocation is defensible; silently doing it is not.
 2. **Draw over other apps** (`SYSTEM_ALERT_WINDOW` appop). Same shape:
    overlay/appop-default mechanism *(verify in tree)* or first-run prompt
@@ -170,7 +170,7 @@ will hide missing pre-grants because your manual grants persist.
 
 `RootUtils` runs everything through `su -c` and probes
 `/system/bin/su`, `/system/xbin/su`, `/sbin/su`, `/data/adb/magisk`,
-`/data/adb/ksu`, `/data/adb/ap`. In a stock DayDreamOS build there is **no
+`/data/adb/ksu`, `/data/adb/ap`. In a stock SleekOS build there is **no
 `su` for apps** (`userdebug` gives rooted *adb*, not app root; Magisk is
 not shipped). Worse, a priv-app runs in a SELinux domain that should not be
 executing `su` or poking `/data/adb` even if the user later installs
@@ -198,7 +198,7 @@ Root call sites found (grouped):
 ROM-build policy (prioritized):
 
 1. **Gate the whole root UI** behind a runtime check
-   (`RootUtils.suBinaryExists()`/`hasRoot()`) so a non-rooted DayDreamOS
+   (`RootUtils.suBinaryExists()`/`hasRoot()`) so a non-rooted SleekOS
    install doesn't show a toolbox full of actions that all fail. Today the
    UI largely assumes the rooted-Pixel-6 prototype context ("Prototype for
    rooted Pixel 6" strings in `SettingsActivity`/`MainActivity`).
@@ -241,7 +241,7 @@ ROM-build policy (prioritized):
      can break the build or leave no launcher.
   3. Implement QuickStep in Sleek (huge: `IOverviewProxy`, recents
      activity, gesture plumbing, likely platform-signature requirements).
-     Out of scope for v1; revisit only if DayDreamOS goes all-in.
+     Out of scope for v1; revisit only if SleekOS goes all-in.
 - Whatever is chosen: **exactly one default HOME, at least one working
   HOME handler at all times**, including after an OTA and after a user
   disables Sleek. Test: fresh flash → setup wizard → home; change default
@@ -257,8 +257,8 @@ ROM-build policy (prioritized):
 Sleek is ideal for this: dependency-free plain Java, tiny resource set
 (5 drawables, 3 values files, adaptive-icon mipmaps, empty `res/xml/`).
 
-- Uncomment/fill the launcher project in `local_manifests/daydreamos.xml`
-  (currently a commented `caliisstinky-ctrl/SleekLauncher` →
+- Uncomment/fill the launcher project in `local_manifests/sleekos.xml`
+  (currently a commented `YOUR_GITHUB_USERNAME/SleekLauncher` →
   `packages/apps/SleekLauncher` placeholder; publish the source publicly
   first — Crave builds fetch public FOSS only).
 - Add an `Android.bp` in the launcher repo root, roughly:
@@ -304,14 +304,14 @@ android_app_import {
 ```
 
 - Gets Sleek into the ROM *today* with zero source-tree surgery; good for
-  the first "is it DayDreamOS yet?" build.
+  the first "is it SleekOS yet?" build.
 - Costs: the APK binary lives in a repo (review-hostile, bloats history),
   version bumps are manual binary swaps, and `presigned: true` with a
   debug/release key outside the ROM key flow complicates §9. If used,
   treat it as a bridge to Option A, with the APK built from a tagged
   public source release.
 - Either way, the module name must be `SleekLauncher` to match
-  `PRODUCT_PACKAGES` in `vendor/daydreamos/config/common.mk`, and the
+  `PRODUCT_PACKAGES` in `vendor/sleekos/config/common.mk`, and the
   privapp-permissions XML (§3) ships alongside.
 
 ## 9. Update path and signing identity
@@ -330,7 +330,7 @@ android_app_import {
   that a backup from the standalone build imports cleanly into the ROM
   build.
 - **Signing decision timing:** pick the identity before the first public
-  DayDreamOS build (BUILD.md §4: test-keys for personal testing only;
+  SleekOS build (BUILD.md §4: test-keys for personal testing only;
   release keys generated once, backed up encrypted/offline). Changing
   Sleek's signer later = every user wipes or loses launcher data.
 - If Sleek is ever also distributed standalone (GitHub releases), keep its
@@ -373,10 +373,10 @@ android_app_import {
 
 ## Prioritized checklist
 
-### P0 — before Sleek ships in any DayDreamOS build
+### P0 — before Sleek ships in any SleekOS build
 
 - [ ] Publish Sleek Launcher source to a public repo; fill in the launcher
-      project in `local_manifests/daydreamos.xml` (Crave = public FOSS
+      project in `local_manifests/sleekos.xml` (Crave = public FOSS
       only).
 - [ ] Decide build route: prebuilt `android_app_import` bridge vs in-tree
       `Android.bp` source build (§8). Module name `SleekLauncher`.

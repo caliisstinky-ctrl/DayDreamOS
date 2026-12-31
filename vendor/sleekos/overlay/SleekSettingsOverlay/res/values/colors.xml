@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- STUB values: Phantom Violet AMOLED palette from branding/BRANDING.md.
+     TODO(verify-in-tree): these resource NAMES are placeholders.
+     Replace with the real Settings resource names from the synced
+     lineage-24.0 tree before enabling this overlay; do not ship
+     guessed names. Dynamic (Monet) colors are generated at runtime
+     from the seed — this overlay only carries static defaults /
+     fallbacks for surfaces that do not consume dynamic roles yet.
+     Palette itself is final:
+       Phantom Violet #A78BFA, Sleek Pink micro #FF5CA8,
+       Void #000000, Violet Glass #171221, Deep Violet #2A1B45,
+       Moonlight #F5F0FF, Haze #9D92B8 -->
+<resources>
+    <!-- <color name="TODO_verify_settings_accent_color_name">#A78BFA</color> -->
+</resources>

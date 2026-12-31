@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# DayDreamOS build script — LineageOS 24.0 base, Pixel 6 (oriole).
+# SleekOS build script — LineageOS 24.0 base, Pixel 6 (oriole).
 #
 # Run on a real build machine (64 GB RAM / 400 GB disk) or a Crave build
 # node. NOT for small VMs. See ../BUILD.md for the full runbook.
@@ -7,24 +7,24 @@
 # Usage:
 #   scripts/build.sh [options]
 # Options:
-#   --tree DIR        Source tree dir (default: ~/android/daydreamos)
+#   --tree DIR        Source tree dir (default: ~/android/sleekos)
 #   --device CODENAME Device codename (default: oriole)
 #   --branch BRANCH   LineageOS branch (default: lineage-24.0)
 #   --sync            repo init (if needed) + repo sync before building
 #   --clean           make clean before building (slow; avoid on Crave)
-#   --out DIR         Artifact output dir (default: <tree>/daydreamos-out)
+#   --out DIR         Artifact output dir (default: <tree>/sleekos-out)
 #   -h, --help        Show this help
 set -euo pipefail
 
-TREE="${HOME}/android/daydreamos"
+TREE="${HOME}/android/sleekos"
 DEVICE="oriole"
 BRANCH="lineage-24.0"
 DO_SYNC=0
 DO_CLEAN=0
 OUT_DIR=""
 
-log() { printf '[daydreamos] %s\n' "$*"; }
-die() { printf '[daydreamos] ERROR: %s\n' "$*" >&2; exit 1; }
+log() { printf '[sleekos] %s\n' "$*"; }
+die() { printf '[sleekos] ERROR: %s\n' "$*" >&2; exit 1; }
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -42,9 +42,9 @@ while [ $# -gt 0 ]; do
   esac
 done
 
-[ -n "$OUT_DIR" ] || OUT_DIR="${TREE}/daydreamos-out"
+[ -n "$OUT_DIR" ] || OUT_DIR="${TREE}/sleekos-out"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-MANIFEST_SRC="${SCRIPT_DIR}/../local_manifests/daydreamos.xml"
+MANIFEST_SRC="${SCRIPT_DIR}/../local_manifests/sleekos.xml"
 
 command -v repo >/dev/null 2>&1 || die "'repo' tool not found in PATH"
 command -v git  >/dev/null 2>&1 || die "'git' not found in PATH"
@@ -69,8 +69,8 @@ if [ "$DO_SYNC" -eq 1 ]; then
   fi
   if [ -f "$MANIFEST_SRC" ]; then
     mkdir -p .repo/local_manifests
-    cp "$MANIFEST_SRC" .repo/local_manifests/daydreamos.xml
-    log "installed local manifest: .repo/local_manifests/daydreamos.xml"
+    cp "$MANIFEST_SRC" .repo/local_manifests/sleekos.xml
+    log "installed local manifest: .repo/local_manifests/sleekos.xml"
   else
     log "WARNING: local manifest not found at ${MANIFEST_SRC}; syncing stock LineageOS only"
   fi

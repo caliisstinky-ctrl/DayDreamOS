@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SleekOS SystemUI RRO overlay — STUB, NOT BUILT. See Android.bp. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.sleekos.overlay.systemui">
+    <overlay android:targetPackage="com.android.systemui"
+        android:isStatic="true"
+        android:priority="100" />
+    <application android:label="SleekOS SystemUI Overlay (stub)"
+        android:hasCode="false" />
+</manifest>

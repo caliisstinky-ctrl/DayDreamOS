@@ -1,27 +1,28 @@
 <div align="center">
 
-<img src="bootanimation/boot-keyframe.svg" alt="DayDreamOS — glowing pink crescent moon and star on black" width="260" />
+<img src="bootanimation/boot-keyframe.svg" alt="SleekOS — glowing violet crescent moon and star on black" width="260" />
 
-# DayDreamOS — Visual Identity
+# SleekOS — Visual Identity
 
-### Your phone, daydreaming in pink.
+### Your phone, sleek in Phantom Violet.
 
 </div>
 
-Dark, sleek, pink. A daydream at night: near-black surfaces, one confident
-pink, soft glow instead of hard edges. Everything should look calm on an
+Phantom Violet AMOLED: true black, violet glass surfaces, purple
+accent, pink as a micro dot/tick only, soft glow instead of hard edges.
+Darker, clean, eye-pleasing — the Sleek aesthetic everywhere. Everything should look calm on an
 OLED screen at 2am and still read clearly in daylight.
 
 > [!NOTE]
-> Presentation rule, everywhere DayDreamOS appears (README, release
+> Presentation rule, everywhere SleekOS appears (README, release
 > posts, XDA thread when there's a build): hero art first, honest
 > status up top, no fake screenshots or downloads. Pre-release means
 > labeled pre-release.
 
 ## Logo mark
 
-A glowing pink crescent moon cradling a four-point star, on pure black,
-with "DayDreamOS" in thin, wide-tracked white sans-serif below.
+A glowing violet crescent moon cradling a four-point star, on pure black,
+with "SleekOS" in thin, wide-tracked white sans-serif below.
 See `bootanimation/boot-keyframe.png` (1080×2400). The crescent + star is
 the mark; use it alone (no wordmark) for icons, favicons, and the
 Settings > About device header.
@@ -31,26 +32,27 @@ Settings > About device header.
 | Role | Name | Hex | Use |
 |---|---|---|---|
 | Background | Void | `#000000` | Boot, AOD, OLED-true surfaces |
-| Background | Midnight | `#0B0B10` | Default app/window background |
-| Surface | Dusk | `#16161F` | Cards, sheets, dialogs |
-| Surface raised | Twilight | `#1F1F2B` | Menus, elevated cards |
-| Primary accent | Dream Pink | `#FF5C9E` | Accents, toggles on, links, glow |
-| Accent bright | Neon Rose | `#FF2E88` | Edge lighting, charge animation, highlights |
-| Accent soft | Blush | `#FFB3D1` | Secondary accents, pressed states on dark |
-| Deep accent | Plum | `#7A1E4D` | Gradients, wallpaper shadows, containers |
-| Text primary | Moonlight | `#F5F2F7` | Body text on dark |
-| Text secondary | Haze | `#A79FB3` | Captions, disabled, hints |
+| Background | Void raised | `#050507` | Almost-AMOLED app/window background |
+| Surface | Violet Glass | `#171221` | Cards, sheets, dialogs |
+| Surface pressed | Deep Violet | `#2A1B45` | Pressed states, elevated cards |
+| Primary accent | Phantom Violet | `#A78BFA` | Accents, toggles on, links, glow |
+| Micro-accent | Sleek Pink | `#FF5CA8` | Pink micro dot/tick/slider-tip only, never a fill |
+| Slider groove | Violet Groove | `#1A1426` | Slider tracks, quiet chrome |
+| Deep accent | Plum | `#7A1E4D` | Wallpaper shadows, containers (art only) |
+| Text primary | Moonlight | `#F5F0FF` | Body text on dark |
+| Text secondary | Haze | `#9D92B8` | Captions, disabled, hints |
 | Success | Mint | `#4ADE80` | Confirmations only |
 | Warning | Amber | `#FBBF24` | Warnings only |
 | Error | Coral | `#FF6B6B` | Errors/destructive only |
 
 Rules:
-- Pink is the only brand color. Mint/amber/coral are semantic, never decorative.
-- Material You seed color: `#FF5C9E` (Dream Pink) so dynamic color defaults
-  to the brand instead of wallpaper-derived blue/green.
+- Purple is the brand accent; pink is a micro-accent only (dot/tick/slider-tip). Mint/amber/coral are semantic, never decorative.
+- Material You: Monet follows the wallpaper by default; Phantom Violet
+  seed `#A78BFA` is the brand fallback. Pink Lock (seed `#FF5CA8`) is
+  opt-in and off by default.
 - Default theme: dark, pure-black option available. Light theme is
   supported but never the default screenshot.
-- Glow (soft pink bloom) is a brand texture: boot animation, edge
+- Glow (soft violet bloom, pink tip) is a brand texture: boot animation, edge
   lighting, charge animation, wallpaper art. Keep it subtle in UI chrome.
 
 ## Typography
@@ -59,8 +61,8 @@ Rules:
   already in AOSP, Inter needs bundling + license file). Default to
   Roboto Flex for v1 to avoid font-packaging work.
 - **Display / wordmark:** thin weight (100–300), wide letter spacing
-  (+200 tracking), sentence case "DayDreamOS" — never all-caps, never
-  "Daydream OS" in the wordmark.
+  (+200 tracking), sentence case "SleekOS" — never all-caps, never
+  "Sleek OS" in the wordmark.
 - **Mono:** JetBrains Mono or Roboto Mono for terminal/log surfaces.
 - Clock/lockscreen numerals: light weight, large, Moonlight on Void.
 
@@ -74,13 +76,13 @@ Decided 2026-12-20: **keep all three, Aurora is the default.**
 
 | Aurora *(default)* | Contour Moon | Nebula Halo |
 |:---:|:---:|:---:|
-| <img src="wallpapers/daydream-aurora.svg" alt="Aurora wallpaper — pink aurora ribbon over black" width="200" /> | <img src="wallpapers/daydream-contour-moon.svg" alt="Contour Moon wallpaper — thin pink contour waves and crescent" width="200" /> | <img src="wallpapers/daydream-nebula-halo.svg" alt="Nebula Halo wallpaper — plum nebula with pink halo ring" width="200" /> |
+| <img src="wallpapers/sleek-aurora.svg" alt="Aurora wallpaper — pink aurora ribbon over black" width="200" /> | <img src="wallpapers/sleek-contour-moon.svg" alt="Contour Moon wallpaper — thin pink contour waves and crescent" width="200" /> | <img src="wallpapers/sleek-nebula-halo.svg" alt="Nebula Halo wallpaper — plum nebula with pink halo ring" width="200" /> |
 
 | File | Vibe | Role |
 |---|---|---|
-| `daydream-aurora.png` | Pink aurora ribbon over black | **Default** home + lock |
-| `daydream-contour-moon.png` | Thin pink contour waves + crescent | Alt / light-content screens |
-| `daydream-nebula-halo.png` | Plum nebula, pink halo ring | Lock screen alt |
+| `sleek-aurora.png` | Pink aurora ribbon over black | **Default** home + lock |
+| `sleek-contour-moon.png` | Thin pink contour waves + crescent | Alt / light-content screens |
+| `sleek-nebula-halo.png` | Plum nebula, pink halo ring | Lock screen alt |
 
 All three keep the top third dark for clock/widgets and avoid bright
 areas behind the status bar. To ship in the ROM: place the default at
@@ -100,7 +102,7 @@ Verify final paths against the synced lineage-24.0 tree.
   - Zip is **stored, not compressed** (`ZIP_STORED`) — required; Android's
     bootanimation player memory-maps entries and will not play deflated zips.
 - Frame sequence concept for a fancier v2: black → single star twinkles →
-  crescent draws itself with a pink glow trail → wordmark letters fade in
+  crescent draws itself with a violet glow trail → wordmark letters fade in
   left to right → soft pulse loop. Keep total intro ≤ 2s; the loop part
   must look good if boot takes 30s+.
 - Install path in ROM: `system/media/bootanimation.zip` (via vendor
@@ -113,23 +115,23 @@ Verify final paths against the synced lineage-24.0 tree.
 
 ## Naming & taglines
 
-- Name: **DayDreamOS** (one word, capital D, D, OS).
-- Release codenames (dream/sleep theme, alphabetical):
+- Name: **SleekOS** (one word, capital S, capital OS).
+- Release codenames (night/violet theme, alphabetical):
   Aurora, Blush, Crescent, Dusk, Eclipse, Reverie, Somnia, Twilight.
-  First release suggestion: **DayDreamOS Aurora**.
+  First release suggestion: **SleekOS Aurora**.
 - Tagline options:
-  1. "Your phone, daydreaming in pink." ← recommended
+  1. "Your phone, sleek in Phantom Violet." ← recommended
   2. "A softer kind of custom ROM."
-  3. "Dark mode, dream mode."
+  3. "Dark, clean, eye-pleasing."
   4. "Built for the ones still awake."
 - Credits line (keep everywhere): "Vibe coded with Muse, your personal agent."
-- Version string format: `DayDreamOS-<codename>-<YYYY.MM.DD>-oriole`
-  e.g. `DayDreamOS-Aurora-2027.01.15-oriole`.
+- Version string format: `SleekOS-<codename>-<YYYY.MM.DD>-oriole`
+  e.g. `SleekOS-Aurora-2027.01.15-oriole`.
 
 ## Do / Don't
 
-- Do: black first, pink second, everything else quiet.
+- Do: true black first, violet glass second, purple accent, pink micro only.
 - Do: use the crescent+star mark alone at small sizes.
-- Don't: gradients to blue/purple as brand colors (plum shadows are fine).
+- Don't: pink floods or pink fills; pink never carries a surface.
 - Don't: stock LineageOS teal anywhere user-visible in a release build.
 - Don't: put text in wallpapers; wordmark lives in boot/About only.

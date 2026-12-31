@@ -1,4 +1,4 @@
-# DayDreamOS build runbook
+# SleekOS build runbook
 
 Base: LineageOS 24.0 (Android 17), device `oriole` (Pixel 6).
 Verified against LineageOS wiki/GitHub 2026-12-20. Re-verify the official
@@ -21,11 +21,11 @@ build server if the application is approved (see CRAVE_APPLICATION.md).
 ## 2. Sync the source
 
 ```bash
-mkdir -p ~/android/daydreamos && cd ~/android/daydreamos
+mkdir -p ~/android/sleekos && cd ~/android/sleekos
 repo init -u https://github.com/LineageOS/android.git -b lineage-24.0 --git-lfs --no-clone-bundle
-# DayDreamOS additions (vendor skeleton, launcher, TheMuppets vendor):
+# SleekOS additions (vendor skeleton, launcher, TheMuppets vendor):
 mkdir -p .repo/local_manifests
-cp /path/to/daydreamos/local_manifests/daydreamos.xml .repo/local_manifests/
+cp /path/to/sleekos/local_manifests/sleekos.xml .repo/local_manifests/
 repo sync -c -j"$(nproc)"
 ```
 
@@ -36,9 +36,9 @@ Notes:
   `android_device_google_raviole` (real tree) →
   `android_device_google_gs101` + `android_device_google_raviole-kernels`
   (prebuilt 6.1 kernel). It writes `.repo/local_manifests/roomservice.xml`
-  — don't edit that file; ours is `daydreamos.xml`.
+  — don't edit that file; ours is `sleekos.xml`.
 - Roomservice does **not** fetch proprietary vendor blobs. Two options:
-  1. **TheMuppets (fast):** already in `daydreamos.xml`
+  1. **TheMuppets (fast):** already in `sleekos.xml`
      (`TheMuppets/proprietary_vendor_google_oriole`, branch `lineage-24.0`,
      syncs to `vendor/google/oriole`).
   2. **Extract (official):** with the phone on latest LineageOS 24.0,
@@ -80,7 +80,7 @@ Generate release keys once, back them up immediately (encrypted/air-gapped;
 losing them means existing installs can't OTA to new-key builds):
 
 ```bash
-subject='/C=US/ST=California/L=Mountain View/O=DayDreamOS/OU=DayDreamOS/CN=DayDreamOS/emailAddress=caliisstinky@gmail.com'
+subject='/C=US/ST=State/L=City/O=SleekOS/OU=SleekOS/CN=SleekOS/emailAddress=you@example.com'
 mkdir -p ~/.android-certs
 for cert in bluetooth cyngn-app media networkstack nfc platform releasekey sdk_sandbox shared testcert testkey verity; do
   ./development/tools/make_key ~/.android-certs/$cert "$subject"
@@ -159,14 +159,14 @@ one build at a time, one device per build, public FOSS repos only, avoid
 ```bash
 # In devspace: clone a pre-synced base project (check IDs first)
 crave clone list
-crave clone create --projectID <lineage-24-base-id> /crave-devspaces/DayDreamOS
-cd /crave-devspaces/DayDreamOS
+crave clone create --projectID <lineage-24-base-id> /crave-devspaces/SleekOS
+cd /crave-devspaces/SleekOS
 
 # Build (all commands in one crave run):
 crave run --no-patch -- "rm -rf .repo/local_manifests; \
-  git clone https://github.com/caliisstinky-ctrl/DayDreamOS --depth 1 .repo/local_manifests-repo; \
+  git clone https://github.com/YOUR_GITHUB_USERNAME/DayDreamOS --depth 1 .repo/local_manifests-repo; \
   mkdir -p .repo/local_manifests; \
-  cp .repo/local_manifests-repo/local_manifests/daydreamos.xml .repo/local_manifests/; \
+  cp .repo/local_manifests-repo/local_manifests/sleekos.xml .repo/local_manifests/; \
   /opt/crave/resync.sh; \
   source build/envsetup.sh; \
   breakfast oriole; \

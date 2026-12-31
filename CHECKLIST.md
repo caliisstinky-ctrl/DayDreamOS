@@ -1,15 +1,15 @@
-# DayDreamOS checklist — today to first bootable build
+# SleekOS checklist — today to first bootable build
 
 ## Phase 0: prep (done / in progress)
 
 - [x] Research LineageOS 24.0 oriole trees, Crave, signing/OTA
-- [x] Source skeleton in `~/workspace/daydreamos/` (this repo)
+- [x] Source skeleton in `~/sleekos/` (this repo)
 - [x] Crave application drafted (`CRAVE_APPLICATION.md`)
-- [ ] Push this prep work to https://github.com/caliisstinky-ctrl/DayDreamOS
+- [ ] Push this prep work to https://github.com/YOUR_GITHUB_USERNAME/DayDreamOS
       (public — reviewers and Crave both want to see a real FOSS project)
 - [ ] Publish Sleek Launcher source to a public GitHub repo
-- [ ] Create `android_vendor_daydreamos` repo from `vendor/daydreamos/`
-      and uncomment it + the launcher in `local_manifests/daydreamos.xml`
+- [ ] Create `android_vendor_sleekos` repo from `vendor/sleekos/`
+      and uncomment it + the launcher in `local_manifests/sleekos.xml`
 
 ## Phase 1: get a build machine
 
@@ -17,7 +17,7 @@
       to submit it in the browser *after* showing the user the exact text
       for approval. Do not submit before that approval.
 - [ ] Submit Crave invite form (https://forms.gle/Jhvy9osvdmcS9B7fA),
-      contact caliisstinky@gmail.com; watch inbox for invite
+      contact you@example.com; watch inbox for invite
 - [ ] In parallel, price the fallback: cloud VM trial credits
       (Oracle/AWS/GCP) or hourly spot instance, 64 GB RAM / 400 GB SSD
 - [ ] If Crave approved: download `crave.conf` from dashboard API Keys,
@@ -26,11 +26,11 @@
 
 ## Phase 2: first build (stock Lineage first!)
 
-- [ ] Sync lineage-24.0 + `daydreamos.xml` local manifest (BUILD.md §2)
+- [ ] Sync lineage-24.0 + `sleekos.xml` local manifest (BUILD.md §2)
 - [ ] Vendor blobs: TheMuppets manifest (already included) **or**
       `./extract-files.py` from device — pick one
 - [ ] `breakfast oriole` succeeds (roomservice fetched raviole/gs101/kernel)
-- [ ] First `brunch oriole` with **no DayDreamOS patches yet** — prove the
+- [ ] First `brunch oriole` with **no SleekOS patches yet** — prove the
       base builds before changing anything
 - [ ] Collect zip + boot/dtbo/vendor_boot images + checksums
 
@@ -42,9 +42,9 @@
 - [ ] Flash per BUILD.md §5 / official wiki; confirm it boots to LineageOS
 - [ ] Verify basics: calls, SMS, VoLTE, Wi-Fi, camera, fingerprint, NFC
 
-## Phase 4: make it DayDreamOS
+## Phase 4: make it SleekOS
 
-- [ ] Add vendor/daydreamos to tree, inherit `config/common.mk`
+- [ ] Add vendor/sleekos to tree, inherit `config/common.mk`
 - [ ] Sleek Launcher module builds as system app; set as default HOME;
       verify recents/QuickStep behavior
 - [ ] Branding, boot animation, default wallpaper, dark+pink defaults

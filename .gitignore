@@ -1,18 +1,30 @@
-*.iml
-.gradle
-.kotlin
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
-local.properties
+# Build output / binaries
+build/
+out/
+dist/
+*.apk
+*.aab
+*.zip
+*.tar.gz
+*.gpg
+__pycache__/
+*.pyc
+
+# Signing / keys / secrets — never commit
+*.keystore
+*.jks
+*.pem
+*.key
 .env
-debug.keystore
+.env.*
+!.env.example
+*passphrase*
+*secret*
+*credential*
+crave.conf
+backups/
+
+# OS / editor
+.DS_Store
+.idea/
+*.swp

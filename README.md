@@ -1,58 +1,32 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/daydreamos-banner.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/daydreamos-banner-light.svg">
-  <img alt="DayDreamOS — Your phone, daydreaming." src="assets/daydreamos-banner.svg" width="100%">
-</picture>
+<img src="branding/bootanimation/boot-keyframe.svg" alt="SleekOS — glowing violet crescent moon and star on black" width="300" />
 
-### Your phone, daydreaming.
+# SleekOS
 
-![version](https://img.shields.io/badge/version-pre--release-A78BFA?style=flat-square&labelColor=0B0714) ![Android](https://img.shields.io/badge/Android-8.0%2B-A78BFA?style=flat-square&labelColor=0B0714) ![license](https://img.shields.io/badge/license-MIT-A78BFA?style=flat-square&labelColor=0B0714) ![by](https://img.shields.io/badge/by-Cali-FF5CA8?style=flat-square&labelColor=0B0714)
+### Your phone, sleek in Phantom Violet.
 
-[Status](https://github.com/caliisstinky-ctrl/DayDreamOS) · [Features](#features) · [Install](#install) · [Screenshots](#screenshots) · [Support](#support)
+*Formerly DayDreamOS — renamed SleekOS Dec 26, 2026. See [RENAME.md](RENAME.md).*
 
-*Vibe coded by Cali + Cali's Musekick.*
+A free and open-source Android 17 ROM for the Google Pixel 6,
+based on LineageOS 24.0 — Phantom Violet AMOLED by default — true black, violet glass,
+purple accent, pink micro-accent only,
+and a launcher with real customization built in, not bolted on.
+
+![Android 17](https://img.shields.io/badge/Android-17-A78BFA?style=flat-square&labelColor=171221)
+![Base LineageOS 24.0](https://img.shields.io/badge/Base-LineageOS%2024.0-A78BFA?style=flat-square&labelColor=171221)
+![Device oriole](https://img.shields.io/badge/Device-oriole%20(Pixel%206)-A78BFA?style=flat-square&labelColor=171221)
+![Status pre-release](https://img.shields.io/badge/Status-Pre--release-FBBF24?style=flat-square&labelColor=0B0B10)
+![FOSS](https://img.shields.io/badge/FOSS-Yes-A78BFA?style=flat-square&labelColor=171221)
+
+[Highlights](#-highlights) · [Showcase](#-showcase) · [Device support](#-device-support) · [Status](#-status--roadmap) · [Install](#-install-when-builds-exist) · [Build it yourself](#-build-it-yourself) · [Credits](#-credits)
+
+*Vibe coded by YOUR_GITHUB_USERNAME with Muse, your personal agent.*
 
 </div>
 
----
-
-## Features
-
-| | |
-|---|---|
-| **LineageOS base** | Android 17 for Pixel 6 (oriole), clean base, monthly patches underneath. |
-| **SleekLauncher built in** | Deep customization out of the box, not bolted on. |
-| **Phantom Violet identity** | True-black AMOLED, violet glass, pink micro accent. |
-| **Root-friendly** | Magisk-friendly, deep root toolbox in the launcher. |
-| **FOSS, no strings** | No proprietary additions of our own. GApps are your choice, flashed separately. |
-| **Honest status** | Pre-release: no build to download yet, and this page says so. |
-
-## Install
-
-> [!TIP]
-> There is no build yet. Star or watch the repo and check Releases — when a build exists, flashing steps land here first.
-
-## Screenshots
-
-<!-- Real device screenshots go here before publishing. Do not mock these up:
-     capture on a Pixel, drop PNGs in assets/screenshots/, and list them below. -->
-
-| Home | Settings | Detail |
-|---|---|---|
-| _screenshot pending_ | _screenshot pending_ | _screenshot pending_ |
-
-## Honest notes
-
-> [!NOTE]
-> Nothing has been compiled, flashed, or tested on hardware yet. Bugs are expected; bricks are what the safety gates exist to prevent.
-
-<details>
-<summary><b>Full changelog and deep feature list</b></summary>
-
 > [!WARNING]
-> **Pre-release — there is no build to download yet.** DayDreamOS is in
+> **Pre-release — there is no build to download yet.** SleekOS is in
 > source-prep: branding, vendor skeleton, local manifest, and build
 > runbook are done, and we're waiting on a Crave.io FOSS build server
 > application (compiling Android needs ~400 GB disk and 64 GB RAM).
@@ -64,17 +38,20 @@
 
 ## ✨ Highlights
 
-Stock Pixel software is fine. DayDreamOS is for people who want their
+Stock Pixel software is fine. SleekOS is for people who want their
 phone to feel like *theirs* out of the box, on LineageOS's clean base
 with monthly security patches underneath.
 
 | | |
 |---|---|
-| 🌙 **Dark + pink identity** | Midnight Pink out of the box: near-black OLED surfaces, Dream Pink (`#FF5C9E`) accent, Material You seeded to match, matching wallpapers and boot animation |
+| 🌙 **Phantom Violet AMOLED** | True black (`#000000`), violet glass surfaces (`#171221` / pressed `#2A1B45`), purple accent (`#A78BFA`), pink micro dot/tick only (`#FF5CA8`), Monet/user color kept, matching wallpapers and boot animation |
 | 🏠 **Sleek Launcher built in** | `com.sleeklauncher.app` as the default home app — multi-page home, folders, drawer categories, gestures, icon shapes, badges, 15 customizable welcome widgets, theme presets |
 | 💡 **Edge lighting** | Notification edge glow with styles, per-app colors, and keyword filters — ships in the launcher first, may graduate to a system service |
 | ⚡ **Charge animations** | Plug-in animation with percentage and time-to-full, instead of a boring battery icon |
-| 🔓 **Root-friendly** | `userdebug` build, Magisk-friendly, deep root toolbox in the launcher. No anti-root nonsense |
+| 🔓 **Root-friendly** | `userdebug` build, Magisk-friendly, deep root toolbox in the launcher. No anti-root nonsense, and no baked-in root — the ROM works unrooted |
+| 🧩 **Module Web UI host** *(planned, after stable boot)* | Built-in Magisk/KernelSU/APatch module Web UI host in SleekLauncher Settings Root tab + long-press blank home → Module Web UIs, so KSU WebUI / WebUI X Portable are not required. Root only on explicit tap, local module files only, SELinux enforcing |
+| 🩺 **Integrity diagnostics** *(planned, diagnostic-only)* | Test integrity with clean pass/fail/unknown output, plain failure list, copyable report, and legitimate attempt-fix next steps. Keybox/attestation failure opens your already-installed module Web UIs list — SleekOS does not spoof verdicts or fetch/configure keyboxes |
+| 🎞️ **Animated banners + settings motion** *(planned)* | Phantom Violet animated banners across Settings/Sleek hub, QS, lock, and boot surfaces, plus smooth settings category/menu transitions. Subtle by default, heavy effects off, reduced-motion respected, frame/battery caps, static fallbacks |
 | 🕊️ **FOSS, no strings** | Source public, no proprietary additions of our own. Google apps are *not* included — flash a GApps package separately if you want them, same as LineageOS |
 
 ### 🌀 Planned wild features *(spec'd, not built)*
@@ -88,11 +65,11 @@ privilege needed, difficulty, phase, and a non-ROM fallback — is in
 |---|---|
 | 👻 **El Phantom arcade + Phantom Coins** | Arcade baked into the ROM/launcher, one coin balance across OS + arcade, add-on shop (cosmetics only — base stays free, coins never sold) |
 | 🍡 **Cali, system-wide** | Marshmallow mascot (low taper fade, gold Jesus piece, Cadillac-emblem shoes, Nothing earbuds): home widget, lockscreen/AOD cameos, charge-animation star, unlockable outfits |
-| 💊 **Dream Capsule** | Dynamic Island-style pill around the punch-hole: music + EQ, timer, call, recording, coin earns |
+| 💊 **Sleek Capsule** | Dynamic Island-style pill around the punch-hole: music + EQ, timer, call, recording, coin earns |
 | 🪭 **Hold-Back fan menu + edge sidebar** | 3-slot radial actions, sidebar with drag-to-floating-window |
 | 🎨 **Themed icons for all apps + transition picker** | Generated monochrome icons even for third-party apps, icon shape lab, app/page transition styles with live preview |
-| 🌈 **Monet-max** | DerpFest-depth dynamic color with a DayDream look: Settings app, SystemUI, QS tiles, lockscreen, volume panel, power menu, and launcher all follow one palette — palette styles (Tonal Spot, Vibrant, Expressive, Fruit Salad, Rainbow, Monochrome…), wallpaper extraction or custom seed, intensity presets, per-surface toggles, Iconify-grade controls built into the Dream hub, and **Pink Lock** (seed pinned to Dream Pink, dark+pink by default). Spec: `WILD_FEATURES.md` §29 |
-| 🕹️ **Dream Game Space + privacy extras** | Per-game profiles, FPS/thermal overlay, sensor/clipboard access timeline |
+| 🌈 **Monet-max** | DerpFest-depth dynamic color with a Sleek look: Settings app, SystemUI, QS tiles, lockscreen, volume panel, power menu, and launcher all follow one palette — palette styles (Tonal Spot, Vibrant, Expressive, Fruit Salad, Rainbow, Monochrome…), wallpaper extraction or custom seed, intensity presets, per-surface toggles, Iconify-grade controls built into the Sleek hub, and **Pink Lock** (opt-in, off by default; seed pinned to pink `#FF5CA8`). Spec: `WILD_FEATURES.md` §29 |
+| 🕹️ **Sleek Game Space + privacy extras** | Per-game profiles, FPS/thermal overlay, sensor/clipboard access timeline |
 | 🧭 **Best steals, credited** | Niagara Wave Alphabet + inline notifications, DerpFest Caddy drawer + wallpaper carousel, BlueOS resizable folders + frosted widgets, crDroid live-preview pickers |
 
 Phasing is honest: **v1** = launcher/priv-app/overlay level (most of it
@@ -107,7 +84,7 @@ default home + lock screen; all three ship in the ROM.
 
 | Aurora *(default)* | Contour Moon | Nebula Halo |
 |:---:|:---:|:---:|
-| <img src="branding/wallpapers/daydream-aurora.svg" alt="Aurora wallpaper — pink aurora ribbon over black" width="220" /> | <img src="branding/wallpapers/daydream-contour-moon.svg" alt="Contour Moon wallpaper — thin pink contour waves and crescent" width="220" /> | <img src="branding/wallpapers/daydream-nebula-halo.svg" alt="Nebula Halo wallpaper — plum nebula with pink halo ring" width="220" /> |
+| <img src="branding/wallpapers/sleek-aurora.svg" alt="Aurora wallpaper — pink aurora ribbon over black" width="220" /> | <img src="branding/wallpapers/sleek-contour-moon.svg" alt="Contour Moon wallpaper — thin pink contour waves and crescent" width="220" /> | <img src="branding/wallpapers/sleek-nebula-halo.svg" alt="Nebula Halo wallpaper — plum nebula with pink halo ring" width="220" /> |
 | Pink aurora ribbon over black | Thin pink contour waves + crescent | Plum nebula, pink halo ring |
 
 Boot animation: crescent + star fade-in with a gentle pulse loop —
@@ -156,13 +133,19 @@ One device, done properly, before any expansion talk.
 | Vendor skeleton, local manifest, build script, runbook | ✅ Done |
 | Crave.io FOSS build server application | 🟡 Submitted — waiting on reply |
 | First stock LineageOS 24.0 build (sanity check) | ⏳ Blocked on build server |
-| DayDreamOS layer: launcher, theme, wallpapers, boot anim | ⏳ After first build |
+| SleekOS layer: launcher, theme, wallpapers, boot anim | ⏳ After first build |
+| Magisk/KernelSU/APatch module Web UI host (Concept 3: Root tab + home menu) | 📋 Specced — after stock boot + SleekLauncher HOME proof, default off/unrooted-safe |
+| Integrity diagnostics (Root tab, diagnostic-only) | 📋 Specced — clean failure list + legitimate attempt-fix actions; no verdict spoofing/keybox provisioning |
+| Animated banners + settings-menu motion | 📋 Specced — Settings/hub Phase 2, QS/lock/boot Phase 3; subtle default, heavy off, reduced-motion + performance caps |
 | Wild features v1 (arcade/coins, Cali, steals — `WILD_FEATURES.md`) | 📋 Specced — after v1 layer boots |
 | Wild features v2 (SystemUI: capsule, edge/charge native, AOD) | 📋 Specced — one per build, later |
 | Monet-max (Settings/SystemUI/QS/lockscreen/volume/power/launcher dynamic color, Pink Lock — `WILD_FEATURES.md` §29) | 📋 Specced — v1 app/RRO, v2 Settings/SystemUI patches, later framework |
 | Flash-test on a real Pixel 6, fix what breaks | ⏳ After first build |
 | Signed public release + OTA | ⏳ Later — keys generated once, backed up properly |
 
+Developer build brief: [`DEVELOPER_BRIEF.md`](DEVELOPER_BRIEF.md) ·
+Acceptance checklist: [`ACCEPTANCE_CHECKLIST.md`](ACCEPTANCE_CHECKLIST.md) ·
+Upwork message draft: [`UPWORK_MESSAGE.md`](UPWORK_MESSAGE.md) ·
 Flash-safety gates (bugs expected, bricks avoided): [`FLASH_SAFETY.md`](FLASH_SAFETY.md) ·
 Full road: [`CHECKLIST.md`](CHECKLIST.md) ·
 First-build day playbook: [`FIRST_BUILD_PLAYBOOK.md`](FIRST_BUILD_PLAYBOOK.md) ·
@@ -195,7 +178,7 @@ before flashing anything.
    reboot to bootloader, `fastboot flash vendor_boot vendor_boot.img`.
 4. Reboot to Recovery → **Factory Reset → Format data / factory reset**.
 5. **Apply update → Apply from ADB**, then
-   `adb -d sideload <DayDreamOS zip>` (~47% / `Total xfer: 1.00x`
+   `adb -d sideload <SleekOS zip>` (~47% / `Total xfer: 1.00x`
    means success). Sideload GApps now if you want them.
 6. Reboot system. First boot can take up to 15 minutes.
 
@@ -216,7 +199,7 @@ rented cloud VM. Full runbook, signing, and flashing detail:
 ```bash
 repo init -u https://github.com/LineageOS/android.git -b lineage-24.0 --git-lfs --no-clone-bundle
 mkdir -p .repo/local_manifests
-cp /path/to/daydreamos/local_manifests/daydreamos.xml .repo/local_manifests/
+cp /path/to/sleekos/local_manifests/sleekos.xml .repo/local_manifests/
 repo sync -c -j"$(nproc)"
 
 source build/envsetup.sh
@@ -229,7 +212,7 @@ Or use the parameterized script: `scripts/build.sh --help`.
 ## 🗂️ Repository layout
 
 ```
-daydreamos/
+sleekos/
 ├── README.md                     this file
 ├── BUILD.md                      build / flash / signing runbook
 ├── CHECKLIST.md                  today → first bootable build
@@ -242,8 +225,8 @@ daydreamos/
 │   ├── wallpapers/               Aurora (default), Contour Moon, Nebula Halo
 │   └── bootanimation/            keyframe + ready-to-test bootanimation.zip
 ├── local_manifests/
-│   └── daydreamos.xml            extra repos for .repo/local_manifests/
-├── vendor/daydreamos/            vendor additions skeleton (merge into tree)
+│   └── sleekos.xml            extra repos for .repo/local_manifests/
+├── vendor/sleekos/            vendor additions skeleton (merge into tree)
 │   ├── config/common.mk          product packages + properties
 │   ├── config/wild_features.mk   wild-features packaging stub (inactive)
 │   ├── config/monet_max.mk       Monet-max packaging stub (inactive, §29)
@@ -262,26 +245,26 @@ daydreamos/
   the base this stands on
 - **TheMuppets** for vendor blob mirrors
 - **AOSP / Google** for Android and the Pixel 6 device trees
-- Sleek Launcher and DayDreamOS customization: vibe coded by
-  caliisstinky-ctrl with **Muse, your personal agent**
+- Sleek Launcher and SleekOS customization: vibe coded by
+  YOUR_GITHUB_USERNAME with **Muse, your personal agent**
 
 If you use this project or any part of it in your own ROM, give proper
 credits — and keep them upstream, too.
 
 ## ☕ Support
 
-DayDreamOS is free and open source. If you want to help keep development
+SleekOS is free and open source. If you want to help keep development
 (and Muse credits) topped up, you can tip on Ko-fi:
-**[ko-fi.com/funsizedcali](https://ko-fi.com/funsizedcali)**.
+**[ko-fi.com/YOUR_USERNAME](https://ko-fi.com/YOUR_USERNAME)**.
 No pressure — stars, testing, and bug reports help just as much.
 
 ## 📄 License
 
-DayDreamOS additions are intended to be free and open source.
+SleekOS additions are intended to be free and open source.
 Upstream components keep their own licenses: most of AOSP/LineageOS is
 Apache-2.0, the Linux kernel is GPL-2.0, and proprietary vendor blobs
 remain under their owners' terms and are not redistributed as source.
-A formal LICENSE file for the DayDreamOS additions will be added
+A formal LICENSE file for the SleekOS additions will be added
 before the first public release; until then, treat this as
 source-available prep work.
 
@@ -289,29 +272,25 @@ source-available prep work.
 
 <div align="center">
 
-🌙 **DayDreamOS Aurora** — first release codename, when it earns it.
+🌙 **SleekOS Aurora** — first release codename, when it earns it.
 
 *Vibe coded with Muse, your personal agent.*
 
 </div>
 
-</details>
+## Setup
 
-<details>
-<summary><b>Credits and inspirations</b></summary>
+See `setup.sh` for a guided checklist (it only prints steps and checks
+prerequisites — it does not install, build, or change your system):
 
-LineageOS, DerpFest, Evolution X, and Resurrection Remix — feature patterns studied, identity original.
+```sh
+./setup.sh
+```
 
-Design system: Phantom Violet AMOLED — true black, violet glass, purple
-accent, pink micro accent only.
+Before use, replace the placeholders in this repo with your own values:
+`example.com` (your domain), `203.0.113.10` (your server IP),
+`YOUR_USERNAME` / `YOUR_GITHUB_USERNAME`, and `you@example.com`.
+Never commit real passwords, API keys, signing keys, or `.env` files —
+`.gitignore` is set up to keep them out.
 
-</details>
-
-## Support
-
-Free and open source, forever. If it helps you, a tip helps fund more
-build time: [ko-fi.com/funsizedcali](https://ko-fi.com/funsizedcali)
-
-## License
-
-MIT © 2026 Cali
+By Cali.

@@ -1,6 +1,6 @@
-# DayDreamOS — Flash Safety: bugs expected, bricks avoided
+# SleekOS — Flash Safety: bugs expected, bricks avoided
 
-> **Honest status first: DayDreamOS is not flashable today, because no
+> **Honest status first: SleekOS is not flashable today, because no
 > build exists.** Nothing has been compiled, flashed, or tested
 > (`README.md`, `FIRST_BUILD_PLAYBOOK.md`). No document can guarantee a
 > future build is "fully flashable" — only a build that has booted on a
@@ -24,25 +24,25 @@ partition names, firmware requirements, and steps drift per release.
 
 ## 0. The non-negotiables
 
-1. **First build = stock LineageOS, zero DayDreamOS changes.**
+1. **First build = stock LineageOS, zero SleekOS changes.**
    Prove base + device tree + vendor blobs boot before adding anything
    (`FIRST_BUILD_PLAYBOOK.md` §4–6). A stock-build failure is an
-   upstream/blob problem, never debugged with DayDreamOS patches.
+   upstream/blob problem, never debugged with SleekOS patches.
 2. **One logical change per build, boot-test after each.** A bootloop
    must have exactly one suspect (`patches/README.md` hygiene).
 3. **Rescue staged before flashing, not improvised after.** Last
    known-good zip + images + checksums on disk, stock factory image
    downloaded, cable that is known to work in fastboot.
-4. **Never relock the bootloader** on a DayDreamOS/LineageOS build.
+4. **Never relock the bootloader** on a SleekOS/LineageOS build.
    AVB relock is explicitly out of scope (`patches/README.md` #12,
    `WILD_FEATURES.md` "Explicitly NOT wild"). Relocking with the wrong
    keys/state is the classic Pixel brick.
 5. **SELinux enforcing, always.** Never ship or flash a permissive
-   build to make denials go away (`vendor/daydreamos/sepolicy/README.md`).
+   build to make denials go away (`vendor/sleekos/sepolicy/README.md`).
 
 ## 1. Device assert — `oriole` only, no exceptions
 
-- DayDreamOS v1 targets **Google Pixel 6, codename `oriole`** (Tensor
+- SleekOS v1 targets **Google Pixel 6, codename `oriole`** (Tensor
   GS101, `raviole` device tree) and nothing else.
 - **`raven` (Pixel 6 Pro) files on an `oriole` can leave it
   unbootable.** Same for any other codename. No "close enough."
@@ -55,7 +55,7 @@ partition names, firmware requirements, and steps drift per release.
      (zip, `boot.img`, `dtbo.img`, `vendor_boot.img`).
 - The OTA zip itself should assert the device in its updater script
   (`assert(getprop("ro.product.device") == "oriole" ...)` — LineageOS
-  builds do this by default; *(verify in tree)* that DayDreamOS builds
+  builds do this by default; *(verify in tree)* that SleekOS builds
   keep the assert and never remove it "to make flashing easier").
   If recovery refuses a zip on device-assert grounds, **believe it**.
 - **NO-GO:** any of the three checks disagrees, or a file's codename
@@ -68,7 +68,7 @@ partition names, firmware requirements, and steps drift per release.
   once on stock with calls/SMS/VoLTE verified (`BUILD.md` §5,
   playbook §6). Another custom ROM does **not** count as the baseline.
 - Why: bootloader, baseband/radio, and vendor firmware partitions come
-  from stock; LineageOS/DayDreamOS does not replace them. Stale
+  from stock; LineageOS/SleekOS does not replace them. Stale
   firmware = broken calls/camera/fingerprint or no boot, even with a
   perfect ROM zip.
 - Record before flashing (build notes, per playbook §5):
@@ -92,7 +92,7 @@ Standard LineageOS `oriole` flow (playbook §6; wiki wins):
 | `boot.img` | `fastboot flash boot boot.img` | Kernel + ramdisk. Wrong-codename boot = no boot. |
 | `dtbo.img` | `fastboot flash dtbo dtbo.img` | Device-tree overlays. Must match the boot image's build. |
 | `vendor_boot.img` | `fastboot reboot bootloader`, then `fastboot flash vendor_boot vendor_boot.img` | Contains recovery. Missing/wrong = no recovery to sideload from. |
-| `lineage-24.0-<date>-UNOFFICIAL-oriole.zip` (later: DayDreamOS zip) | Recovery → Apply update → Apply from ADB → `adb -d sideload <zip>` | The ROM itself. ~47% / `Total xfer: 1.00x` = success. |
+| `lineage-24.0-<date>-UNOFFICIAL-oriole.zip` (later: SleekOS zip) | Recovery → Apply update → Apply from ADB → `adb -d sideload <zip>` | The ROM itself. ~47% / `Total xfer: 1.00x` = success. |
 
 Rules:
 
@@ -117,7 +117,7 @@ Rules:
 
 - Bootloader stays **unlocked** (like official LineageOS). Unlocked =
   AVB verification is not enforcing custom-ROM signatures at boot;
-  that is the expected, supported state for DayDreamOS v1.
+  that is the expected, supported state for SleekOS v1.
 - Do **not** relock, do not enroll custom AVB keys, do not flash
   modified vbmeta images in v1. Relock support is patch #12: hard,
   very high brick risk, out of scope until/unless it gets its own
@@ -157,7 +157,7 @@ Rules:
 | Situation | Rule |
 |---|---|
 | First install from stock | **Clean.** Unlocking wipes; recovery → Factory Reset → Format data. No exceptions. |
-| DayDreamOS build → next DayDreamOS build, same signing keys, same Android version | Dirty (sideload over) is OK for iteration, *after* the base is proven. Format if anything misbehaves and you need a clean read (playbook §8). |
+| SleekOS build → next SleekOS build, same signing keys, same Android version | Dirty (sideload over) is OK for iteration, *after* the base is proven. Format if anything misbehaves and you need a clean read (playbook §8). |
 | Signing keys change (test-keys → release keys, or any key rotation) | **Clean.** Signature verification will (correctly) refuse OTA over mismatched keys; forcing it = data incompatibility loops. |
 | Android version jump (e.g. 17 → 18 base) | **Clean**, unless upstream LineageOS explicitly supports dirty for that jump *(verify on wiki)*. |
 | Coming from another custom ROM / BlueOS / stock | **Clean.** Always. |
@@ -180,7 +180,7 @@ everything on the phone is gone and be pleasantly surprised.
       re-enrollment plan. Some apps refuse custom ROMs entirely —
       know which of yours do *before* wiping.
 - [ ] Chat backups (and their encryption keys/passwords) exported.
-- [ ] Sleek Launcher / DayDreamOS settings JSON + preset packs
+- [ ] Sleek Launcher / SleekOS settings JSON + preset packs
       exported (`WILD_FEATURES.md` #17/#23), Phantom Coin balance
       included in backup.
 - [ ] Magisk modules list recorded; **all modules disabled** before
@@ -220,7 +220,7 @@ Run through this immediately before flashing, every time:
       (`payload.bin` for A/B OTA zips *(verify in tree)*).
 - [ ] **Build fingerprint sanity:** build notes record date, branch
       (`lineage-24.0`), commit/state of local manifest, and which
-      DayDreamOS layer (if any) this build adds. One change (§0).
+      SleekOS layer (if any) this build adds. One change (§0).
 - [ ] **Signing continuity:** zip signed with the same keys as the
       installed build for dirty/OTA; if keys changed, clean flash
       planned (§6). Test-key builds are personal-testing only, never
@@ -228,7 +228,7 @@ Run through this immediately before flashing, every time:
 - [ ] **SELinux:** build is enforcing. If you cannot confirm, assume
       the build is wrong — permissive is a NO-GO for anything beyond
       a throwaway debug boot that never touches real data.
-- [ ] **`userdebug` warnings understood:** DayDreamOS v1 is
+- [ ] **`userdebug` warnings understood:** SleekOS v1 is
       `userdebug` (rooted debugging available, LineageOS standard).
       That means: `adb root` works, debug surface is larger than a
       `user` build, and some apps may treat the device as less
@@ -299,7 +299,7 @@ steps above, which is the whole point: **bugs, not bricks.**
   playbook §7).
 - Losing keys = existing installs can't OTA to new-key builds
   (clean flash required, §6). Leaking keys = anyone can sign as
-  DayDreamOS; treat as a security incident, rotate + clean-flash
+  SleekOS; treat as a security incident, rotate + clean-flash
   release.
 - OTA endpoint (when it exists): HTTPS only, JSON format verified
   against the 24.0 Updater *(verify in tree)*, and every OTA zip
@@ -308,7 +308,7 @@ steps above, which is the whole point: **bugs, not bricks.**
 
 ---
 
-*Bottom line: DayDreamOS earns the word "flashable" only after a build
+*Bottom line: SleekOS earns the word "flashable" only after a build
 boots on real `oriole` hardware and survives this checklist. Until
 then: pre-release, planned, and gated like it matters — because the
 phone on the other end of the cable is someone's daily driver.*
